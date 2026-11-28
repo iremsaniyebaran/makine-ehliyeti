@@ -1,10 +1,12 @@
-import type { Mistake } from './data'
+import type { CrisisId, Mistake } from './data'
 
 export interface Run {
   mistakes: Mistake[]
   perdeReported: boolean
   hazards: (boolean | null)[]
   answers: (number | null)[]
+  crisisOrder: CrisisId[] // kriz anında öğrencinin seçtiği sıra
+  crisisTimedOut: boolean
 }
 
 export interface SceneProps {
@@ -20,4 +22,6 @@ export const emptyRun = (): Run => ({
   perdeReported: false,
   hazards: [],
   answers: [],
+  crisisOrder: [],
+  crisisTimedOut: false,
 })

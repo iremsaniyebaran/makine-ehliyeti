@@ -66,7 +66,7 @@ export default function Tehlike({ update, next }: SceneProps) {
           {!started ? (
             <Btn onClick={() => setStarted(true)}>Teste başla</Btn>
           ) : done ? (
-            <Btn onClick={next}>Teorik sınava geç</Btn>
+            <Btn onClick={next}>Devam et</Btn>
           ) : (
             <span className="timer">{left} sn</span>
           )}

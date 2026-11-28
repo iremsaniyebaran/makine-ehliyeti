@@ -20,12 +20,13 @@ Eğitim Teknolojileri Hackathonu · 28–29 Kasım 2026
 | **2. Makine kontrolü** | Makine fotoğrafında 6 nokta: ana şalter, bıçak ve kalıp, ışık perdesi, pedal, acil stop, kontrol paneli. Kilitle-etiketle ve acil stop videoyla gösterilir. Tuzaklar: ışık perdesi bantlı (bildirilmeli), kilitlemeden kalıba dokunmak kritik hata. |
 | **3. Büküm** | Sac seçimi (çapaklı sac tuzak), yerleştirme, ellerin konumu, pedal. Sonuç seçimlere göre değişir: normal büküm, ışık perdesinin bıçağı durdurması ya da kaza. En sonda açının hangi aletle ölçüleceği sorulur. |
 | **4. Tehlike algısı** | İşletmedeki eski bir abkant presten 6 fotoğraf. Tek tıklama, 15 saniye. |
-| **5. Teorik sınav** | 6 soru, her biri bir MEB öğrenme birimine bağlı. 3 soru kritik. |
-| **6. Sonuç ve ehliyet** | Hatalar, tehlikeler ve cevaplar açıklamalarıyla raporlanır. Kritik hata varsa ehliyet açılmaz (sürücü sınavındaki ağır hata gibi). Geçen öğrenci ehliyet kartını görür. |
+| **5. Kriz anı** | Pedal bırakıldığı halde bıçak inmeye devam ediyor, hidrolik hortumdan yağ fışkırıyor, arkadaşı makineye yaklaşıyor. Öğrenci 12 eylem kartından (6 doğru, 6 tuzak; sırası her girişte karışık) kendi eylem listesini sırayla kurar. 40 saniye; kaç kart seçileceği yazmaz, hiçbir ipucu yok. İlk eylem acil stop değilse ya da tuzak kartlardan biri (pedala yeniden basmak, sacı elle çekmek, hortumu sıkmak, kendi onarmak, haber vermeden uzaklaşmak) seçildiyse kritik hata. |
+| **6. Teorik sınav** | 6 soru, her biri bir MEB öğrenme birimine bağlı. 3 soru kritik. |
+| **7. Sonuç ve ehliyet** | Hatalar, tehlikeler, kriz anındaki sıra (doğru sırayla karşılaştırmalı) ve cevaplar açıklamalarıyla raporlanır. Kritik hata varsa ehliyet açılmaz (sürücü sınavındaki ağır hata gibi). Geçen öğrenci ehliyet kartını görür. |
 
 Çalışma sırasında doğru ya da yanlış hiçbir renkle belli edilmez. Hataların açıklaması en sondaki raporda gösterilir.
 
-**Geçme koşulu:** kritik hata yok, tehlike algısında en az 4/6, teorik sınavda en az 5/6 (kritik sorular doğru).
+**Geçme koşulu:** kritik hata yok (kriz anı dahil), tehlike algısında en az 4/6, teorik sınavda en az 5/6 (kritik sorular doğru).
 
 ## Çalıştırma
 
@@ -64,7 +65,7 @@ src/
   types.ts           Öğrencinin bir turdaki durumu (hatalar, cevaplar)
   sound.ts           Ses efektleri (Web Audio, dosyasız)
   styles.css         Tasarım
-  scenes/            Intro, Hazirlik, Kontrol, Bukum, Tehlike, Sinav, Sonuc
+  scenes/            Intro, Hazirlik, Kontrol, Bukum, Tehlike, Kriz, Sinav, Sonuc
 public/
   img/               Uygulamanın kullandığı küçültülmüş görseller
   video/             Uygulamanın kullandığı videolar
@@ -88,7 +89,7 @@ tools/
 | Veli bildirimi, usta öğretici ekranı, öğretmen onayı | Ekranda gösterim, gerçek gönderim yok |
 | Veritabanı, giriş sistemi | Yok, yol haritasında |
 
-Sorulardaki ve hata açıklamalarındaki güvenlik kuralları genel atölye güvenliği kurallarıdır. Pilot öncesinde bir iş güvenliği uzmanı ve atölye öğretmeniyle gözden geçirilmelidir. Uygulama, makinenin kendi koruyucularının ve gerçek iş güvenliği eğitiminin yerine geçmez.
+Sorulardaki, kriz anı kartlarındaki ve hata açıklamalarındaki güvenlik kuralları genel atölye güvenliği kurallarıdır. Pilot öncesinde bir iş güvenliği uzmanı ve atölye öğretmeniyle gözden geçirilmelidir. Uygulama, makinenin kendi koruyucularının ve gerçek iş güvenliği eğitiminin yerine geçmez.
 
 ## Yol haritası
 

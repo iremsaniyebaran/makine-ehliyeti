@@ -24,7 +24,7 @@ export default function Sinav({ update, next }: SceneProps) {
     <div className="quiz-wrap">
       <div className="quiz">
         <div className="quiz-head">
-          <Eyebrow>Adım 5 · Teorik sınav · Soru {idx + 1} / {QUESTIONS.length}</Eyebrow>
+          <Eyebrow>Adım 6 · Teorik sınav · Soru {idx + 1} / {QUESTIONS.length}</Eyebrow>
           <div className="qdots">
             {QUESTIONS.map((_, i) => (
               <i key={i} className={i === idx ? 'cur' : answers[i] !== null ? 'done' : ''} />

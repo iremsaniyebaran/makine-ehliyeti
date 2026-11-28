@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { BellRing, CircleCheckBig, CircleX, OctagonAlert, RotateCcw, ScanLine } from 'lucide-react'
-import { HAZARDS, HAZARD_PASS, QUESTIONS, QUIZ_PASS, img } from '../data'
+import { CRISIS, HAZARDS, HAZARD_PASS, QUESTIONS, QUIZ_PASS, img, type CrisisId } from '../data'
 import { Btn, Eyebrow } from '../ui'
 import { sfx } from '../sound'
 import type { SceneProps } from '../types'
@@ -12,6 +12,9 @@ export default function Sonuc({ run, restart }: SceneProps) {
   const quizCritical = QUESTIONS.filter((q, i) => q.critical && run.answers[i] !== q.correct).length
   const critical = run.mistakes.filter((m) => m.critical).length + quizCritical
   const passed = critical === 0 && hazardScore >= HAZARD_PASS && quizScore >= QUIZ_PASS
+  const isKriz = (id: string) => id.startsWith('kriz-')
+  const practice = run.mistakes.filter((m) => !isKriz(m.id))
+  const crisis = run.mistakes.filter((m) => isKriz(m.id))
   const [tab, setTab] = useState<'rapor' | 'ehliyet'>('rapor')
 
   useEffect(() => {
@@ -34,7 +37,8 @@ export default function Sonuc({ run, restart }: SceneProps) {
           </p>
         </div>
         <div className="tiles">
-          <div className="tile"><span>Uygulamadaki hata</span><b>{run.mistakes.length}</b><small>{run.mistakes.filter((m) => m.critical).length} kritik</small></div>
+          <div className="tile"><span>Uygulamadaki hata</span><b>{practice.length}</b><small>{practice.filter((m) => m.critical).length} kritik</small></div>
+          <div className="tile"><span>Kriz anı</span><b>{crisis.length}</b><small>{crisis.filter((m) => m.critical).length} kritik hata</small></div>
           <div className="tile"><span>Tehlike algısı</span><b>{hazardScore}/{HAZARDS.length}</b><small>geçme: {HAZARD_PASS}</small></div>
           <div className="tile"><span>Teorik sınav</span><b>{quizScore}/{QUESTIONS.length}</b><small>geçme: {QUIZ_PASS}, kritik sorular tam</small></div>
         </div>
@@ -53,16 +57,8 @@ export default function Sonuc({ run, restart }: SceneProps) {
         <div className="report">
           <section>
             <h4>Uygulama</h4>
-            {run.mistakes.length === 0 && <p className="good"><CircleCheckBig size={22} /> Hazırlıkta, kontrolde ve bükümde hata yapmadın.</p>}
-            {run.mistakes.map((m) => (
-              <div key={m.id} className={`rep${m.critical ? ' crit' : ''}`}>
-                {m.critical ? <OctagonAlert size={24} /> : <CircleX size={24} />}
-                <div>
-                  <b>{m.title}{m.critical && <em>KRİTİK</em>}</b>
-                  <span>{m.why}</span>
-                </div>
-              </div>
-            ))}
+            {practice.length === 0 && <p className="good"><CircleCheckBig size={22} /> Hazırlıkta, kontrolde ve bükümde hata yapmadın.</p>}
+            {practice.map((m) => <MistakeRow key={m.id} m={m} />)}
           </section>
           <section>
             <h4>Tehlike algısı</h4>
@@ -75,6 +71,34 @@ export default function Sonuc({ run, restart }: SceneProps) {
                 </div>
               ))}
             </div>
+          </section>
+          <section>
+            <h4>Kriz anı</h4>
+            <div className="rep-sub">Senin sıran{run.crisisTimedOut && ' · süre doldu'}</div>
+            {run.crisisOrder.length === 0 && <p className="muted small">Hiç eylem seçmedin.</p>}
+            {run.crisisOrder.map((id, i) => {
+              const card = CRISIS.cards.find((c) => c.id === id)!
+              const cls = card.trap ? (card.trap.critical ? ' crit' : '') : ' ok'
+              return (
+                <div key={id} className={`rep${cls}`}>
+                  {card.trap ? card.trap.critical ? <OctagonAlert size={24} /> : <CircleX size={24} /> : <CircleCheckBig size={24} />}
+                  <div><b>{i + 1}. {card.text}</b></div>
+                </div>
+              )
+            })}
+            <div className="rep-sub">Hatalar</div>
+            {crisis.length === 0 && <p className="good"><CircleCheckBig size={22} /> Kriz anında doğru eylemleri doğru sırayla seçtin.</p>}
+            {crisis.map((m) => <MistakeRow key={m.id} m={m} />)}
+            <div className="rep-sub">Doğru sıra</div>
+            {CRISIS.correct.map((s, i) => (
+              <div key={i} className="rep ok">
+                <CircleCheckBig size={24} />
+                <div>
+                  <b>{i + 1}. {s.ids.map((id: CrisisId) => CRISIS.cards.find((c) => c.id === id)!.text).join(' / ')}</b>
+                  <span>{s.why}</span>
+                </div>
+              </div>
+            ))}
           </section>
           <section>
             <h4>Teorik sınav</h4>
@@ -100,6 +124,18 @@ export default function Sonuc({ run, restart }: SceneProps) {
           <RotateCcw size={24} /> Baştan başla
         </Btn>
         {passed && tab === 'rapor' && <Btn onClick={() => setTab('ehliyet')}>Ehliyet kartını gör</Btn>}
+      </div>
+    </div>
+  )
+}
+
+function MistakeRow({ m }: { m: { title: string; why: string; critical: boolean } }) {
+  return (
+    <div className={`rep${m.critical ? ' crit' : ''}`}>
+      {m.critical ? <OctagonAlert size={24} /> : <CircleX size={24} />}
+      <div>
+        <b>{m.title}{m.critical && <em>KRİTİK</em>}</b>
+        <span>{m.why}</span>
       </div>
     </div>
   )

@@ -9,10 +9,11 @@ import Hazirlik from './scenes/Hazirlik'
 import Kontrol from './scenes/Kontrol'
 import Bukum from './scenes/Bukum'
 import Tehlike from './scenes/Tehlike'
+import Kriz from './scenes/Kriz'
 import Sinav from './scenes/Sinav'
 import Sonuc from './scenes/Sonuc'
 
-const SCENES = [Intro, Hazirlik, Kontrol, Bukum, Tehlike, Sinav, Sonuc]
+const SCENES = [Intro, Hazirlik, Kontrol, Bukum, Tehlike, Kriz, Sinav, Sonuc]
 
 // 1920×1080 sabit sahne, pencereye göre ölçeklenir.
 function useStageScale() {

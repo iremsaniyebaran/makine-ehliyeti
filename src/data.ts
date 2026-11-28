@@ -208,3 +208,79 @@ export const QUESTIONS: Question[] = [
 ]
 
 export const QUIZ_PASS = 5
+
+// ---------- Kriz anı (tehlike algısı ile teorik sınav arasında) ----------
+// Öğrenciye makineyi öğretmiyoruz; arıza anında doğru şeyleri doğru sırayla yapıp yapamadığını ölçüyoruz.
+// Sahnede hiçbir ipucu yok: kartlar aynı görünür, kaç kart seçileceği yazmaz, doğru/yanlış geri bildirimi verilmez.
+// Kart metinleri benzer uzunlukta ve aynı tonda yazıldı; "hemen", "güvenli" gibi kelimeler iki tarafa da dağıtıldı.
+
+export type CrisisId = 'A1' | 'A2' | 'A3' | 'A4' | 'A5' | 'A6' | 'T1' | 'T2' | 'T3' | 'T4' | 'T5' | 'T6'
+
+export interface CrisisCard {
+  id: CrisisId
+  text: string
+  trap?: { critical: boolean; why: string } // yalnızca tuzak kartlarda
+}
+
+export const CRISIS = {
+  seconds: 40,
+  video: 'V01-bukum-dongusu',
+  after: 'V01b-son-kare',
+  scenario: [
+    'Okul atölyesinde abkant preste büküm yapıyorsun. Pedalı bıraktın ama bıçak inmeye devam ediyor ve makinenin sağ yanındaki hidrolik hortumdan basınçlı yağ fışkırıyor.',
+    'Yanındaki arkadaşın ne olduğunu görmek için makineye doğru yaklaşıyor.',
+  ],
+  task: 'Ne yaparsın? Yapacağın eylemleri, yapacağın sırayla seç. Hazır olunca "Bitirdim" de.',
+  intro: 'Bir arıza anı. Ne yapacağına ve hangi sırayla yapacağına sen karar vereceksin.',
+  done: 'Kararların kaydedildi. Değerlendirmeyi en sondaki raporda göreceksin.',
+  cards: [
+    { id: 'A1', text: 'Acil stop butonuna basarak makinenin bütün hareketini durdururum.' },
+    { id: 'A2', text: 'Arkadaşımı makineden uzaklaştırır, ben de birkaç adım geri çekilirim.' },
+    { id: 'A3', text: 'Usta öğreticiye ya da öğretmene yüksek sesle hemen haber veririm.' },
+    { id: 'A4', text: 'Güvenliyse ana şalteri kapatır, kilitler ve etiketlerim.' },
+    { id: 'A5', text: 'Kimsenin makineye ve yere dökülen yağa yaklaşmasına izin vermem.' },
+    { id: 'A6', text: 'Usta öğretici gelince ne olduğunu anlatır, arızayı kayda geçiririz.' },
+    {
+      id: 'T1', text: 'Pedala bir kez daha basıp makinenin düzelip düzelmediğini denerim.',
+      trap: { critical: true, why: 'Arızalı makine yeniden çalıştırılmaz. Pedala yeniden basmak bıçağı tekrar harekete geçirebilir.' },
+    },
+    {
+      id: 'T2', text: 'Bıçağın altında kalan sacı hemen elimle çekip kurtarırım.',
+      trap: { critical: true, why: 'Makine durmuş görünse bile bıçak inebilir. Bıçak ile kalıp arasına el girmez.' },
+    },
+    {
+      id: 'T3', text: 'Fışkıran hortumu eldivenli elimle sıkıp yağı durdurmaya çalışırım.',
+      trap: { critical: true, why: 'Basınçlı hidrolik yağ eldivenden ve deriden içeri işleyebilir; ağır yaralanmaya yol açar. Hortuma dokunulmaz.' },
+    },
+    {
+      id: 'T4', text: 'Güvenli olsun diye arızayı kendim bulup onarmaya çalışırım.',
+      trap: { critical: true, why: 'Makine arızasına yalnızca yetkili kişi müdahale eder. Öğrencinin işi makineyi durdurmak ve haber vermektir.' },
+    },
+    {
+      id: 'T5', text: 'Kimseye bir şey söylemeden sessizce makineden uzaklaşırım.',
+      trap: { critical: true, why: 'Haber verilmezse başka biri arızalı makineye yaklaşabilir ya da onu çalıştırabilir.' },
+    },
+    {
+      id: 'T6', text: 'Kimse kaymasın diye yerdeki yağı hemen bezle silmeye başlarım.',
+      trap: { critical: false, why: 'Önce makine durdurulur ve haber verilir. Temizlik daha sonra, makine güvenli hale gelince yapılır.' },
+    },
+  ] as CrisisCard[],
+  // Rapordaki doğru sıra: A2 ile A3 2. ve 3. sırada herhangi bir sırayla olabilir.
+  correct: [
+    { ids: ['A1'], why: 'İlk iş makineyi durdurmaktır. Acil stop bütün hareketi keser ve basılı kalır.' },
+    { ids: ['A2', 'A3'], why: 'İnsanları tehlikeden uzaklaştırmak ve yardım çağırmak birlikte yapılır; sırası önemli değil.' },
+    { ids: ['A4'], why: 'Makine durduktan sonra, güvenliyse enerji kesilir ve kilitlenir; böylece kimse makineyi yeniden çalıştıramaz.' },
+    { ids: ['A5'], why: 'Usta öğretici gelene kadar makine ve yağlı zemin çevresinde kimse bulunmaz.' },
+    { ids: ['A6'], why: 'Ne olduğu anlatılır ve arıza kayda geçer; makine onarılmadan yeniden kullanılmaz.' },
+  ] as { ids: CrisisId[]; why: string }[],
+  mistakes: {
+    a1Missing: { title: 'Makineyi acil stopla durdurmadın', why: 'Kriz anında ilk iş makineyi acil stopla durdurmaktır. Bıçak inmeye devam ederken yapılan her şey tehlikeyi büyütür.' },
+    a1NotFirst: { title: 'Acil stop ilk eylemin değildi', why: 'Kriz anında ilk iş makineyi acil stopla durdurmaktır. Makine durmadan yapılan her şey tehlikeyi büyütür.' },
+    a1Timeout: { title: 'Süre doldu, makineyi durdurmadın', why: 'Kriz anında ilk iş makineyi acil stopla durdurmaktır. Kararsız kalınan her saniye bıçak çalışmaya devam eder.' },
+    a2Missing: { title: 'Arkadaşını makineden uzaklaştırmadın', why: 'Arkadaşın arızalı makineye ve fışkıran yağa doğru yaklaşıyordu. Önce insanlar tehlikeden uzaklaştırılır.' },
+    a3Missing: { title: 'Usta öğreticiye ya da öğretmene haber vermedin', why: 'Arızaya yetkili kişinin müdahale etmesi gerekir. Haber vermek kriz anının ilk adımlarındandır.' },
+    a4BeforeA1: { title: 'Makineyi durdurmadan şaltere yöneldin', why: 'Şalter makinenin yanında olabilir ve oraya gitmek zaman alır. Önce acil stop, sonra güvenliyse şalter.' },
+    a5Missing: { title: 'Çevreyi güvenlik altına almadın', why: 'Usta öğretici gelene kadar kimsenin makineye ve kaygan yağa yaklaşmaması gerekir.' },
+    a6Missing: { title: 'Arızayı bildirip kayda geçirmedin', why: 'Ne olduğu anlatılmazsa arıza giderilmeden makine yeniden kullanılabilir.' },
+  },
+}

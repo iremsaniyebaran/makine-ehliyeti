@@ -217,6 +217,14 @@ export const sfx = {
     tone(988, 0.12, { type: 'sine', gain: 0.12, at: 0.18 })
   },
 
+  // Kriz anı: arıza alarmı (cevabı ima etmez, sadece durumu anlatır)
+  alarm() {
+    for (let i = 0; i < 8; i++) {
+      tone(i % 2 === 0 ? 880 : 660, 0.26, { type: 'triangle', gain: 0.1, at: i * 0.28, attack: 0.02 })
+    }
+    noise(1.6, { type: 'highpass', freq: 2500, q: 0.6, gain: 0.05, attack: 0.1 }) // fışkıran yağın tıslaması
+  },
+
   // Kayıt tamamlandı
   chime() {
     tone(1047, 0.6, { type: 'sine', gain: 0.1 })

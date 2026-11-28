@@ -27,13 +27,14 @@ Sunumdaki ana cümle: *"Araba kullanmak için ehliyet istiyoruz ama 15 yaşında
 - **Çalışma sırasında renkli doğru/yanlış ipucu yok** (ekip bunlara "kopya" diyor). Seçimler nötr işaretlenir; hatalar en sondaki raporda açıklanır.
 - **Gerçekçi fotoğraf ve videolar.** Görseller Gemini, videolar Flow ile üretildi. Yeni görsel gerekirse prompt yaz ve ekip üretsin. Ekibin üretmediği bir görseli video karesi olarak isteme; videodan kare gerekiyorsa sen çıkar.
 - **Parçaya tıklayınca fotoğraf büyür ve kısa açıklama çıkar.**
-- **Akış:** hazırlık → makine kontrolü → büküm → tehlike algı testi → teorik sorular → ehliyet.
+- **Akış:** hazırlık → makine kontrolü → büküm → tehlike algı testi → kriz anı → teorik sorular → ehliyet.
+- **Kriz anı (28 Kas'ta eklendi):** arıza anında doğru eylemleri doğru sırayla seçme. İçerik `CRISIS` (data.ts), değerlendirme `evaluateCrisis` (scenes/Kriz.tsx), hatalar `kriz-` önekiyle `run.mistakes`'e girer; rapor bunları ayrı bölümde gösterir. İpucu yok: kartlar aynı görünür, kart sayısı yazmaz, geri bildirim yalnızca raporda.
 
 ## Teknik durum
 - **Repo:** github.com/iremsaniyebaran/makine-ehliyeti, çalışılan dal **`meb-revize`**. `main` İrem'in ilk sürümü (sütunlu matkap); dokunma.
 - **Yığın:** Vite, React 19, TypeScript, Motion (`motion/react`), Lucide ikonları.
 - **İçerik:** `src/data.ts`. KKD parçaları, kontrol noktaları (fotoğrafa oranla 0–1 koordinatlar), tehlike fotoğrafları ve tıklama alanları, sorular, MEB metinleri.
-- **Sahneler:** `src/scenes/` altında Intro, Hazirlik, Kontrol, Bukum, Tehlike, Sinav, Sonuc. Durum `src/types.ts` (`Run`: hatalar, perdeReported, tehlike sonuçları, cevaplar). Kabuk ve kısayollar `src/App.tsx`, ortak bileşenler `src/ui.tsx`.
+- **Sahneler:** `src/scenes/` altında Intro, Hazirlik, Kontrol, Bukum, Tehlike, Kriz, Sinav, Sonuc. Durum `src/types.ts` (`Run`: hatalar, perdeReported, tehlike sonuçları, crisisOrder, crisisTimedOut, cevaplar). Kabuk ve kısayollar `src/App.tsx`, ortak bileşenler `src/ui.tsx`.
 - **Varlıklar:** `public/img` (küçültülmüş, uygulama bunu kullanır), `public/video` (H.264, sessiz; V06 ters çevrildi), `public/gorseller` (orijinaller, adlandırma kodları M/C/D/P/K/H). `C03` ve `M03` hatalı çıktı ve kullanılmıyor.
 - **Geçme:** kritik hata yok, tehlike en az 4/6, sınav en az 5/6 ve kritik sorular doğru.
 - **Kısayollar:** Shift + ←/→ sahne, F tam ekran, M ses.

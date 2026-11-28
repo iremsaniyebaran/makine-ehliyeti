@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
 
-export const STEPS = ['Hazırlık', 'Makine kontrolü', 'Büküm', 'Tehlike algısı', 'Teorik sınav', 'Ehliyet'] as const
+export const STEPS = ['Hazırlık', 'Makine kontrolü', 'Büküm', 'Tehlike algısı', 'Kriz anı', 'Teorik sınav', 'Ehliyet'] as const
 
 export function TopBar({ step }: { step: number }) {
   return (

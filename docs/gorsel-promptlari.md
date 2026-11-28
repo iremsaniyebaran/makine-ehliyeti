@@ -331,3 +331,16 @@ Use the provided image as the first frame. Keep the camera completely still and 
 ```
 Use the provided image as the first frame. Starting exactly on the provided image, a slow, smooth cinematic dolly shot moves straight backward away from the light grey hydraulic press brake, through a clean vocational school metal workshop, revealing more workbenches and machines on both sides. Steady camera, no rotation, daylight from large windows, no people, calm and realistic, no text. 6 seconds.
 ```
+
+---
+
+## Kriz anı (isteğe bağlı)
+
+Kriz anı sahnesi şimdilik büküm videosunu (V01) ve `V01b-son-kare` görselini kullanıyor. Arızayı gerçekten göstermek isterseniz aşağıdaki videoyu Flow ile üretin. Kanlı ya da korkutucu bir şey olmayacak: insan yok, sadece makine ve yağ.
+
+**`V07-hortum-arizasi.mp4`**
+- **İlk kare:** `public/img/V01-son-kare.jpg` (bıçak inmiş, sac bükülmüş kare)
+- **Son kare:** yok, boş bırakın
+```
+Use the provided image as the first frame. Keep the camera completely still and the machine exactly as in the image. A thin hydraulic hose on the right side of the machine starts leaking: a fine spray of amber hydraulic oil mists out sideways from a hose fitting and drips onto the floor, forming a small glossy puddle. The machine stays in place. No people, no hands, no text, no fire, no smoke. Calm, realistic industrial footage. 4 seconds.
+```
