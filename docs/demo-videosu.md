@@ -1,0 +1,53 @@
+# 1 dakikalık demo videosu
+
+Uygulamanın içinde bir **otomatik demo** var (`P` tuşu). Bütün akışı yaklaşık 52 saniyede, her seferinde aynı zamanlamayla oynatır ve altyazıları ekranda gösterir. Video için en temiz yol budur. Elle tıklayarak kaydetmek de mümkün.
+
+## Senaryo (otomatik demonun zamanlaması)
+
+| Süre | Ekranda | Altyazı |
+|---|---|---|
+| 0:00–0:04 | Giriş: Ahmet, 10. sınıf | Ahmet, 10. sınıf. Bugün ilk kez sütunlu matkap kullanacak. |
+| 0:04–0:06 | Simülasyon ekranı | Önce simülasyon: Ahmet makineyi ve tehlikelerini güvenle öğreniyor. |
+| 0:06–0:11 | Eldivenle çalıştırır: makine sarsılır, acil stop yanar, uyarı kartı | Dönen makinede eldiven kullanılmaz. Simülasyon durduruyor ve nedenini anlatıyor. |
+| 0:11–0:15 | Eldiveni çıkarır, gözlüğü takar, kapağı kapatır, parçayı mengeneye bağlar, anahtarı çıkarır | Önce simülasyon… |
+| 0:15–0:19 | Matkap iner, talaş çıkar, delik açılır | Doğru hazırlık: gözlük, toplanmış saç, kapalı koruyucu, mengenede parça. |
+| 0:19–0:32 | 5 soruluk sınav, sonuç 5/5 | Kapsamlı sınav: her cevapta anında geri bildirim. |
+| 0:32–0:36 | Öğretmen paneli, 3 kontrol, “ONAYLANDI” mührü | Öğretmen, gözetimli ilk kullanımı kontrol edip onaylıyor. |
+| 0:36–0:40 | Ehliyet kartı: sütunlu matkap kilitten “Yeni · Ehliyetli”ye döner | Matkap ehliyeti açıldı. Okul atölyesinde ve stajda geçerli. |
+| 0:40–0:48 | Usta ekranı: pres kırmızı, rehber açılır, 6 adım işaretlenir, kayıt okula gider | Pres için ehliyeti yok: usta onu yalnız bırakmıyor… |
+| 0:48–0:52 | Kapanış kartı | Hiçbir çocuk, kullanmayı öğrenmediği bir makinenin başında yalnız kalmasın. |
+
+Zamanlamaları değiştirmek için: `src/autoplay.ts`. Her satır “bir önceki adımdan sonra kaç milisaniye bekle, sonra ne yap” demek.
+
+## Kayıt: otomatik demo ile (önerilen)
+
+1. Bilgisayarın ekran çözünürlüğü 1920×1080 olsun. Tarayıcı yakınlaştırması %100 (`Ctrl+0`).
+2. Bildirimleri kapat: Windows’ta “Rahatsız etmeyin”.
+3. Uygulamayı aç (`npm run dev`, sonra `http://localhost:5173`).
+4. Sırayla bas: `F` (tam ekran), `H` (ipuçlarını gizle), `R` (baştan başlat).
+5. Kaydı başlat. İki seçenek:
+   - **Windows ekran kaydı:** `Win + Alt + R` (Xbox Game Bar). Kayıtlar `Videolar\Yakalamalar` klasörüne düşer.
+   - **OBS Studio:** “Ekran yakalama” kaynağı, 1920×1080, 30 fps.
+6. `P` tuşuna bas. Fareye ve klavyeye dokunma.
+7. Kapanış kartı birkaç saniye ekranda kaldıktan sonra kaydı durdur.
+
+## Kayıt: elle tıklayarak
+
+Senaryo tablosundaki sırayı izleyin. Fare imleci videoda görünür, bu da “gerçekten kullanılıyor” hissi verir. Sınavda hızlı ilerleyin, toplam süre 60 saniyeyi geçmesin.
+
+## Kesme ve dışa aktarma (Clipchamp, Windows’ta hazır gelir)
+
+1. Clipchamp’i aç, videoyu sürükle.
+2. Baştaki ve sondaki fazlalığı kes. Toplam süre en fazla 60 saniye.
+3. İsteğe bağlı: “İçerik kitaplığı → Müzik” bölümünden telifsiz, sakin bir parça ekle, ses düzeyini %15–20’ye indir.
+4. **Dışa aktar → 1080p.** Dosya adı: `makine-ehliyeti-demo.mp4`.
+5. Dosya boyutu büyükse (100 MB üstü), 720p ile tekrar dışa aktar.
+
+## Kontrol listesi
+
+- [ ] Süre 60 saniyenin altında
+- [ ] Altyazılar baştan sona okunuyor
+- [ ] Kısayol ipuçları (sağ alt) görünmüyor
+- [ ] Bildirim, imleç takılması ya da pencere kenarı görünmüyor
+- [ ] Kapanış kartında ekip adı doğru
+- [ ] Video USB’de ve Google Drive’da yedekli
