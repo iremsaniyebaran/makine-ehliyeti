@@ -6,6 +6,8 @@ Makine Ehliyeti, meslek lisesi öğrencileri için bir makine güvenliği simül
 
 Eğitim Teknolojileri Hackathonu · 28–29 Kasım 2026
 
+> **MEB uyumu revizyonu (bu dal):** [docs/meb-uyum.md](docs/meb-uyum.md)
+>
 > **Yapılacaklar listesi:** [YAPILACAKLAR.md](YAPILACAKLAR.md) · **Demo videosu nasıl kaydedilir:** [docs/demo-videosu.md](docs/demo-videosu.md) · **Canva slaytları ve konuşma metni:** [docs/sunum.md](docs/sunum.md)
 
 ![Simülasyon ekranı](docs/ekran/2-simulasyon.jpg)
@@ -18,10 +20,10 @@ Eğitim Teknolojileri Hackathonu · 28–29 Kasım 2026
 |---|---|---|
 | **Giriş** | Ahmet, 10. sınıf. Bugün ilk kez sütunlu matkap kullanacak. | [görsel](docs/ekran/1-giris.jpg) |
 | **Öğren: simülasyon** | Öğrenci kişisel koruyucu donanımı ve makine kontrollerini seçer, makineyi çalıştırır. Eldivenle çalıştırırsa makine sarsılır, acil stop yanar ve neden tehlikeli olduğu anlatılır. Eksik hazırlıkta makine çalışmaz, eksikler sarıyla işaretlenir. Doğru hazırlıkta matkap iner, talaş çıkar, delik açılır. | [görsel](docs/ekran/3-eksik-hazirlik.jpg) · [görsel](docs/ekran/4-delik-acildi.jpg) |
-| **Kanıtla: sınav** | 5 soruluk ehliyet sınavı. Her cevapta anında geri bildirim ve açıklama. | |
-| **Kanıtla: öğretmen onayı** | Atölye öğretmeni sınıfın durumunu ve en sık yapılan hataları görür, gözetimli ilk kullanımı işaretleyip onaylar. | |
-| **Kullan: ehliyet** | Ehliyet kartında yeni makine açılır. | [görsel](docs/ekran/5-ehliyet.jpg) |
-| **Kullan: usta ekranı** | Stajda usta, çırağın ehliyetlerini telefonunda görür. Ehliyeti olmayan makinede uyarı ve adım adım ilk kullanım rehberi çıkar; gözetimli kullanım kaydedilip okula iletilir. | [görsel](docs/ekran/6-usta.jpg) |
+| **Kanıtla: sınav** | 5 soruluk ehliyet sınavı. Her soru bir MEB kazanımına bağlı, biri görselli tehlike algı sorusu. Kritik sorularda (eldiven, acil stop) tek hata sınavı bitirir. Her cevapta anında geri bildirim. | |
+| **Kanıtla: öğretmen onayı** | Atölye öğretmeni sınıfın durumunu ve en sık yapılan hataları görür, gözetimli ilk kullanımı dereceli puanlama anahtarıyla (rubrik) değerlendirip onaylar. | |
+| **Kullan: ehliyet** | Ehliyet kartında yeni makine açılır, veliye bildirilir. 18 yaş altına yasak makine (pres) kartta kilitli görünür. | [görsel](docs/ekran/5-ehliyet.jpg) |
+| **Kullan: usta öğretici ekranı** | MESEM'de usta öğretici, öğrencinin ehliyetlerini telefonunda görür. Yaşına yasak makine (pres) hiç açılmaz. Ehliyeti olmayan makinede (şerit testere) uyarı ve adım adım ilk kullanım rehberi çıkar; gözetimli kullanım koordinatör öğretmene iletilir. Öğrenci yalnız bırakılırsa anonim bildirebilir. | [görsel](docs/ekran/6-usta.jpg) |
 | **Kapanış** | “Hiçbir çocuk, kullanmayı öğrenmediği bir makinenin başında yalnız kalmasın.” | |
 
 Altyazılar uygulamanın içinde, sahneye ve duruma göre değişir. Video kaydında ayrıca altyazı eklemeye gerek yoktur.
@@ -54,7 +56,7 @@ npm run preview   # derlenmiş hali yerelde açar
 |---|---|
 | `→` / `PageDown` | Sonraki sahne |
 | `←` / `PageUp` | Önceki sahne |
-| `P` | **Otomatik demo:** bütün akışı yaklaşık 52 saniyede, her seferinde aynı zamanlamayla oynatır. Video kaydı için. |
+| `P` | **Otomatik demo:** bütün akışı yaklaşık 55 saniyede, her seferinde aynı zamanlamayla oynatır. Video kaydı için. |
 | `M` | Sesi aç/kapat |
 | `R` | Baştan başlat |
 | `C` | Altyazıyı aç/kapat |
@@ -95,6 +97,9 @@ Teknoloji: Vite, React 19, TypeScript, Motion (animasyon), Lucide (ikonlar), Osw
 | Öğretmen onayı, ehliyet kartı, usta ekranı ve ilk kullanım rehberi | Çalışıyor, tek tarayıcıda |
 | Öğrenci, öğretmen, usta, okul ve işyeri adları | **Kurgusal** |
 | Sınıf listesi ve sınıfın hata istatistikleri | **Örnek veri** |
+| Kazanım metinleri ve MEB program adı | **Örnek metin**, sunumdan önce MEB programından doğrulanmalı ([docs/meb-uyum.md](docs/meb-uyum.md)) |
+| Pres için 18 yaş altı yasağı | Yönetmelik eklerinden doğrulanmalı |
+| Veli bildirimi, öğrencinin anonim bildirimi | Ekranda gösterim, gerçek gönderim yok |
 | Ehliyet kartındaki QR | Görsel amaçlı, bir şey içermez |
 | Veritabanı, giriş sistemi, okul ile işyeri arasında gerçek veri aktarımı | Yok, yol haritasında |
 

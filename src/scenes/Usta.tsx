@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import {
   ArrowRight,
+  Ban,
   BatteryFull,
   Check,
   ChevronRight,
@@ -8,39 +9,41 @@ import {
   Clock,
   Eye,
   LockKeyhole,
+  MessageSquareWarning,
   Signal,
   TriangleAlert,
   Users,
   Wifi,
   X,
 } from 'lucide-react'
-import { PRESS_STEPS, ustaLogged } from '../state'
+import { SAW_STEPS, ustaLogged } from '../state'
 import type { SceneProps } from './types'
 
-type RowTone = 'ok' | 'exam' | 'none' | 'sup'
+type RowTone = 'ok' | 'exam' | 'none' | 'sup' | 'yasak'
 
 export default function Usta({ s, dispatch }: SceneProps) {
   const logged = ustaLogged(s)
-  const open = s.usta.open === 'pres'
+  const open = s.usta.open
 
   const rows: { id: string; name: string; tone: RowTone; note: string }[] = [
     { id: 'matkap', name: 'Sütunlu matkap', tone: 'ok', note: 'Ehliyetli · kullanabilir' },
     { id: 'torna', name: 'Torna', tone: 'ok', note: 'Ehliyetli · kullanabilir' },
-    { id: 'testere', name: 'Şerit testere', tone: 'exam', note: 'Sınav bekliyor · yalnız bırakma' },
     {
-      id: 'pres',
-      name: 'Eksantrik pres',
+      id: 'testere',
+      name: 'Şerit testere',
       tone: logged ? 'sup' : 'none',
       note: logged ? 'Gözetimli kullanım 1/3' : 'Ehliyet yok · yalnız bırakma',
     },
+    { id: 'pres', name: 'Eksantrik pres', tone: 'yasak', note: '18 yaş altı · çalıştırılamaz' },
   ]
 
-  const Icon = (t: RowTone) => (t === 'ok' ? CircleCheckBig : t === 'exam' ? Clock : t === 'sup' ? Users : LockKeyhole)
+  const Icon = (t: RowTone) =>
+    t === 'ok' ? CircleCheckBig : t === 'exam' ? Clock : t === 'sup' ? Users : t === 'yasak' ? Ban : LockKeyhole
 
   return (
     <div className="usta">
       <div className="usta-text">
-        <div className="eyebrow">STAJ · ÖRNEK METAL ATÖLYESİ</div>
+        <div className="eyebrow">MESEM / STAJ · ÖRNEK METAL ATÖLYESİ</div>
         <div className="h2" style={{ fontSize: 76 }}>
           Ehliyet, Ahmet’le
           <br />
@@ -51,21 +54,28 @@ export default function Usta({ s, dispatch }: SceneProps) {
             <span className="ico g"><CircleCheckBig size={34} /></span>
             <div>
               <b>Ehliyetli olduğu makinede çalışır</b>
-              <span>Usta, Ahmet’in hangi makineyi güvenle kullanabildiğini görür.</span>
+              <span>Usta öğretici, Ahmet’in hangi makineyi güvenle kullanabildiğini görür.</span>
             </div>
           </motion.div>
           <motion.div className="rule" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35 }}>
             <span className="ico y"><TriangleAlert size={34} /></span>
             <div>
               <b>Ehliyeti yoksa yalnız bırakılmaz</b>
-              <span>İlk kullanım her zaman ustanın gözetiminde olur.</span>
+              <span>İlk kullanım gözetimli olur. Yaşına yasak makine hiç açılmaz.</span>
             </div>
           </motion.div>
           <motion.div className="rule" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }}>
             <span className="ico b"><Eye size={34} /></span>
             <div>
               <b>Uygulama ustaya yol gösterir</b>
-              <span>Ne göstereceğini adım adım söyler, kaydı okula iletir.</span>
+              <span>Ne göstereceğini adım adım söyler, kaydı koordinatör öğretmene iletir.</span>
+            </div>
+          </motion.div>
+          <motion.div className="rule" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.65 }}>
+            <span className="ico r"><MessageSquareWarning size={34} /></span>
+            <div>
+              <b>Öğrencinin de sesi var</b>
+              <span>Yalnız bırakılırsa tek dokunuşla koordinatör öğretmenine anonim bildirir.</span>
             </div>
           </motion.div>
         </div>
@@ -91,7 +101,7 @@ export default function Usta({ s, dispatch }: SceneProps) {
             </span>
           </div>
           <div className="ph-head">
-            <small>USTA EKRANI</small>
+            <small>USTA ÖĞRETİCİ EKRANI</small>
             <h4>Stajyerim</h4>
           </div>
           <div className="ph-card">
@@ -108,8 +118,8 @@ export default function Usta({ s, dispatch }: SceneProps) {
                 <motion.button
                   key={r.id}
                   className={`ph-row ${r.tone}`}
-                  onClick={() => r.id === 'pres' && dispatch({ type: 'ustaOpen', id: 'pres' })}
-                  animate={r.id === 'pres' && !open && !logged ? { scale: [1, 1.025, 1] } : {}}
+                  onClick={() => (r.id === 'pres' || r.id === 'testere') && dispatch({ type: 'ustaOpen', id: r.id })}
+                  animate={r.id === 'testere' && !open && !logged ? { scale: [1, 1.025, 1] } : {}}
                   transition={{ duration: 1.4, repeat: Infinity }}
                 >
                   <span className="ico"><I size={24} /></span>
@@ -126,6 +136,7 @@ export default function Usta({ s, dispatch }: SceneProps) {
           <AnimatePresence>
             {open && (
               <motion.div
+                key={open}
                 className="sheet"
                 initial={{ y: '100%' }}
                 animate={{ y: 0 }}
@@ -134,36 +145,54 @@ export default function Usta({ s, dispatch }: SceneProps) {
               >
                 <div className="grab" />
                 <h5>
-                  Eksantrik pres
+                  {open === 'pres' ? 'Eksantrik pres' : 'Şerit testere'}
                   <button aria-label="Kapat" onClick={() => dispatch({ type: 'ustaOpen', id: null })}>
                     <X size={26} />
                   </button>
                 </h5>
-                <div className="warn-box">
-                  <TriangleAlert size={26} style={{ flex: 'none' }} />
-                  <div>
-                    <b>Ahmet bu makine için ehliyetli değil.</b>
-                    <span>Onu presin başında yalnız bırakmayın.</span>
-                  </div>
-                </div>
-                <div className="guide-title">İLK KULLANIM REHBERİ · {PRESS_STEPS.length} ADIM</div>
-                {PRESS_STEPS.map((step, i) => (
-                  <button
-                    key={step}
-                    className={`gstep${s.usta.steps[i] ? ' on' : ''}`}
-                    onClick={() => dispatch({ type: 'ustaStep', index: i })}
-                  >
-                    <span className="box"><Check size={18} strokeWidth={3.5} /></span>
-                    <span>{step}</span>
-                  </button>
-                ))}
-                <AnimatePresence>
-                  {logged && (
-                    <motion.div className="logged" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                      <CircleCheckBig size={24} /> Gözetimli kullanım kaydedildi, okula iletildi.
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {open === 'pres' ? (
+                  <>
+                    <div className="ban-box">
+                      <Ban size={30} style={{ flex: 'none' }} />
+                      <div>
+                        <b>Ahmet bu makinede çalıştırılamaz.</b>
+                        <span>18 yaş altı için yasal olarak kısıtlı makine. Gözetimle bile kullanılmaz.</span>
+                      </div>
+                    </div>
+                    <div className="ban-note">
+                      Dayanak: Çocuk ve Genç İşçilerin Çalıştırılma Usul ve Esasları Hakkında Yönetmelik. Bu makineye
+                      yönlendirilirse kayıt koordinatör öğretmene düşer.
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="warn-box">
+                      <TriangleAlert size={26} style={{ flex: 'none' }} />
+                      <div>
+                        <b>Ahmet bu makine için ehliyetli değil.</b>
+                        <span>Onu testerenin başında yalnız bırakmayın.</span>
+                      </div>
+                    </div>
+                    <div className="guide-title">İLK KULLANIM REHBERİ · {SAW_STEPS.length} ADIM</div>
+                    {SAW_STEPS.map((step, i) => (
+                      <button
+                        key={step}
+                        className={`gstep${s.usta.steps[i] ? ' on' : ''}`}
+                        onClick={() => dispatch({ type: 'ustaStep', index: i })}
+                      >
+                        <span className="box"><Check size={18} strokeWidth={3.5} /></span>
+                        <span>{step}</span>
+                      </button>
+                    ))}
+                    <AnimatePresence>
+                      {logged && (
+                        <motion.div className="logged" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+                          <CircleCheckBig size={24} /> Gözetimli kullanım kaydedildi, koordinatör öğretmene iletildi.
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </>
+                )}
               </motion.div>
             )}
           </AnimatePresence>

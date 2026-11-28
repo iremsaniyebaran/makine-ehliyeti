@@ -34,11 +34,11 @@ Süre önerisi: Problem 60 sn · Çözüm 60 sn · Video 60 sn.
 
 **Üç adım (oklarla):**
 1. **Öğren:** MEB lise müfredatına uygun simülasyonda makineyi ve tehlikelerini öğrenir.
-2. **Kanıtla:** Kapsamlı sınavı geçer, öğretmen gözetiminde ilk kullanımı yapar.
+2. **Kanıtla:** MEB kazanımlarına bağlı sınavı geçer (kritik soruda tek hata = ehliyet yok), öğretmen gözetimli ilk kullanımı rubrikle değerlendirir.
 3. **Kullan:** O makinenin ehliyeti açılır. Okul atölyesinde ve stajda geçerli.
 
 **Altta iki satır:**
-- **Stajda:** Usta, çırağın ehliyetlerini görür. Ehliyeti olmayan makinede onu yalnız bırakmaz, uygulama adım adım yol gösterir.
+- **MESEM'de:** Usta öğretici, öğrencinin ehliyetlerini görür. Ehliyeti olmayan makinede onu yalnız bırakmaz, uygulama adım adım yol gösterir. 18 yaş altına yasak makine hiç açılmaz.
 - **Girişim:** İşverenler zorunlu iş güvenliği eğitimi için zaten para ödüyor. Meslek liselerinde başlıyoruz, her fabrikadaki her yeni çalışana büyüyoruz. Sırada: ehliyeti olmayan kartla çalışmayan makine kilidi.
 
 **Görsel önerisi:** Uygulamadan ehliyet kartı ya da usta ekranı (`docs/ekran/5-ehliyet.jpg`, `docs/ekran/6-usta.jpg`).
@@ -46,9 +46,9 @@ Süre önerisi: Problem 60 sn · Çözüm 60 sn · Video 60 sn.
 **Konuşma metni (yaklaşık 60 sn):**
 > Araba kullanmak için ehliyet gerekiyor. Torna, pres ya da sütunlu matkap kullanmak için çoğu zaman gerekmiyor. Makine Ehliyeti bunu değiştiriyor.
 >
-> Öğrenci önce simülasyonda makineyi ve tehlikelerini öğreniyor. Sonra sınavı geçip öğretmeninin gözetiminde ilk kullanımı yapıyor ve o makinenin ehliyeti açılıyor.
+> Öğrenci önce simülasyonda makineyi ve tehlikelerini öğreniyor. Sonra MEB kazanımlarına bağlı sınavı geçiyor. Tıpkı ehliyet sınavındaki gibi, kritik bir güvenlik sorusunda tek hata yeterli: ehliyet açılmaz. Son olarak öğretmeni ilk kullanımı rubrikle değerlendiriyor ve o makinenin ehliyeti açılıyor.
 >
-> Ehliyet öğrenciyle birlikte staja gidiyor. Usta, çırağın hangi makinede ehliyeti olduğunu görüyor; ehliyeti olmayan makinede onu yalnız bırakmıyor, uygulama ona adım adım yol gösteriyor.
+> Ehliyet öğrenciyle birlikte MESEM'e gidiyor. Usta öğretici, öğrencinin hangi makinede ehliyeti olduğunu görüyor; ehliyeti olmayan makinede onu yalnız bırakmıyor. 18 yaş altına yasak makine ise hiç açılmıyor. Yalnız bırakılan öğrenci de koordinatör öğretmenine anonim bildirebiliyor.
 >
 > İşverenler zorunlu iş güvenliği eğitimi için zaten ödeme yapıyor. Meslek liselerinde başlıyoruz; çünkü her fabrikadaki her yeni çalışanın bir makine ehliyetine ihtiyacı var.
 

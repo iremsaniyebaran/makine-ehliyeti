@@ -683,3 +683,75 @@ button:focus-visible { outline: 3px solid var(--yellow-hi); outline-offset: 3px;
 
 @keyframes whirr { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.9; } }
 .whirr { animation: whirr 0.25s linear infinite; }
+
+/* ===== MEB revizyonu: kazanım, kritik soru, rubrik, yasak makine ===== */
+
+.module-label { text-align: right; }
+.module-label small { display: block; font-size: 16px; letter-spacing: 1px; font-weight: 500; margin-top: 4px; opacity: 0.85; }
+
+.quiz-progress i.crit { outline: 3px solid var(--red); outline-offset: 2px; }
+.kazanim {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 21px; color: #4a4f5a;
+}
+.kazanim svg { color: var(--green-deep); flex: none; }
+.kazanim b { font-weight: 700; letter-spacing: 1px; color: var(--green-deep); margin-right: 6px; }
+.crit-chip {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 10px;
+  background: var(--red-deep); color: #fff;
+  font-family: var(--display); font-size: 18px; letter-spacing: 1.5px; white-space: nowrap;
+}
+.quiz-split { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: center; }
+.quiz-figure {
+  height: 330px; border-radius: 20px; background: var(--ink-2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; gap: 6px;
+}
+.quiz-figure svg { height: 280px; width: auto; }
+.quiz-figure span { font-size: 15px; color: var(--muted); letter-spacing: 1px; }
+.meb-note { font-size: 19px; color: #6b6f78; }
+
+.rubric-row {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 16px; border-radius: 16px;
+  background: #fbf9f4; border: 3px solid var(--paper-3);
+  transition: border-color 0.2s, background 0.2s;
+}
+.rubric-row.on { border-color: var(--green); background: #e3f6ea; }
+.rubric-row.bad { border-color: var(--red); background: #fbe4e3; }
+.rubric-label { font-size: 22px; font-weight: 500; color: var(--ink); }
+.rubric-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rlevel {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 10px; border-radius: 10px;
+  background: #fff; border: 2px solid var(--paper-3);
+  font-size: 17px; font-weight: 600; color: #6b6f78;
+}
+.rlevel.sel.l0 { background: var(--red-deep); border-color: var(--red-deep); color: #fff; }
+.rlevel.sel.l1 { background: #f6e3a8; border-color: var(--yellow-deep); color: #7a5a00; }
+.rlevel.sel.l2 { background: var(--green-deep); border-color: var(--green-deep); color: #fff; }
+
+.lic-item.yasak { background: repeating-linear-gradient(-45deg, #f1ece2 0 12px, #e8e2d4 12px 24px); }
+.lic-item.yasak .ico { background: #3a3f4a; color: #fff; }
+.lic-item.yasak span { color: #3a3f4a; }
+.notify-row { display: flex; gap: 28px; font-size: 21px; color: var(--soft); }
+.notify-row span { display: inline-flex; align-items: center; gap: 10px; }
+.notify-row svg { color: var(--yellow); }
+
+.rule .ico.r { background: rgba(229, 72, 77, 0.16); color: #ff9a9d; }
+.ph-row.yasak { background: repeating-linear-gradient(-45deg, #f4f1ea 0 10px, #ebe6da 10px 20px); }
+.ph-row.yasak .ico { background: #3a3f4a; color: #fff; }
+.ph-row.yasak span { color: #3a3f4a; }
+.ban-box { padding: 16px; border-radius: 16px; background: #2a2e37; color: #fff; display: flex; gap: 12px; align-items: flex-start; }
+.ban-box svg { color: var(--red); }
+.ban-box b { font-size: 20px; display: block; margin-bottom: 4px; }
+.ban-box span { font-size: 16px; color: #d6d9df; line-height: 1.35; }
+.ban-note { font-size: 15px; color: #5b6170; line-height: 1.4; padding: 4px 4px; }
+
+/* Kazanım satırı eklendiği için sınav kartı sıkılaştırıldı (1080 px yüksekliğe sığsın) */
+.quiz-card { gap: 22px; padding: 40px 56px; }
+.option { padding: 13px 22px; }
+.option .letter { width: 52px; height: 52px; }
+.quiz-q { font-size: 52px; }
+.quiz-figure { height: 290px; }
+.quiz-figure svg { height: 245px; }

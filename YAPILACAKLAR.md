@@ -10,7 +10,7 @@ Her maddenin yanına sorumlu kişinin adını yazın.
 - [ ] `npm install` ve `npm run dev`, tarayıcıda `http://localhost:5173` aç
 - [ ] `src/config.ts` içindeki `TEAM_NAME` değerine ekip adını yaz
 - [ ] Uygulamayı baştan sona **elle** bir kez dene: ← → tuşları, bütün düğmeler
-- [ ] `P` tuşuyla otomatik demoyu bir kez izle (yaklaşık 52 saniye)
+- [ ] `P` tuşuyla otomatik demoyu bir kez izle (yaklaşık 55 saniye)
 
 ## 2. Bugün: rol dağılımı (5 dk)
 

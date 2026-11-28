@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
-import { ArrowRight, CircleCheckBig, Clock, LockKeyhole } from 'lucide-react'
+import { ArrowRight, Ban, BellRing, CircleCheckBig, Clock, LockKeyhole } from 'lucide-react'
 import { FakeQr } from '../components/Chrome'
 import { LICENSE_MACHINES, type LicenseStatus } from '../state'
 import type { SceneProps } from './types'
@@ -9,6 +9,7 @@ const LABEL: Record<Exclude<LicenseStatus, 'new'>, string> = {
   ok: 'Ehliyetli',
   exam: 'Sınav bekliyor',
   none: 'Ehliyet yok',
+  yasak: '18 yaş altına yasak',
 }
 
 export default function License({ dispatch }: SceneProps) {
@@ -47,7 +48,7 @@ export default function License({ dispatch }: SceneProps) {
               {LICENSE_MACHINES.map((m) => {
                 const st: Exclude<LicenseStatus, 'new'> = m.status === 'new' ? (opened ? 'ok' : 'none') : m.status
                 const fresh = m.status === 'new' && opened
-                const Icon = st === 'ok' ? CircleCheckBig : st === 'exam' ? Clock : LockKeyhole
+                const Icon = st === 'ok' ? CircleCheckBig : st === 'exam' ? Clock : st === 'yasak' ? Ban : LockKeyhole
                 return (
                   <motion.div
                     key={m.id}
@@ -70,8 +71,12 @@ export default function License({ dispatch }: SceneProps) {
         </div>
         <div className="lic-foot">
           <span>Onaylayan: Ayşe Ö., atölye öğretmeni</span>
-          <span>Geçerli: okul atölyesi ve staj işyeri</span>
+          <span>Geçerli: okul atölyesi ve MESEM / staj işletmesi</span>
         </div>
+      </motion.div>
+      <motion.div className="notify-row" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 }}>
+        <span><BellRing size={22} /> Veliye bildirildi: “Ahmet sütunlu matkap ehliyeti aldı.”</span>
+        <span><Ban size={22} /> Eksantrik pres: yaşı nedeniyle işletmede de kilitli</span>
       </motion.div>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 }}>
         <button className="btn btn-primary" onClick={() => dispatch({ type: 'next' })}>

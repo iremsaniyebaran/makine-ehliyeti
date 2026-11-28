@@ -1,10 +1,19 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Stamp } from 'lucide-react'
-import { CLASS_MISTAKES, MISTAKE_LABEL, QUESTIONS, STUDENTS, TEACHER_CHECKS } from '../state'
+import {
+  CLASS_MISTAKES,
+  MISTAKE_LABEL,
+  QUESTIONS,
+  RUBRIC_LEVELS,
+  STUDENTS,
+  TEACHER_CHECKS,
+  rubricApprovable,
+  type RubricLevel,
+} from '../state'
 import type { SceneProps } from './types'
 
 export default function Teacher({ s, dispatch }: SceneProps) {
-  const allChecked = s.teacher.checks.every(Boolean)
+  const allChecked = rubricApprovable(s)
   const max = Math.max(...CLASS_MISTAKES.map((m) => m.count))
   const ahmetMistakes = s.mistakes.length ? s.mistakes.map((m) => MISTAKE_LABEL[m]) : ['Yok']
 
@@ -83,18 +92,27 @@ export default function Teacher({ s, dispatch }: SceneProps) {
             <b style={{ fontSize: ahmetMistakes[0].length > 14 ? 26 : 34 }}>{ahmetMistakes[0]}</b>
           </div>
         </div>
-        <div className="group-label" style={{ color: '#6b6f78' }}>ÖĞRETMEN KONTROLÜ</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {TEACHER_CHECKS.map((label, i) => (
-            <button
-              key={label}
-              className={`tcheck${s.teacher.checks[i] ? ' on' : ''}`}
-              onClick={() => dispatch({ type: 'teacherCheck', index: i })}
-            >
-              <span className="box"><Check size={28} strokeWidth={3.5} /></span>
-              {label}
-            </button>
-          ))}
+        <div className="group-label" style={{ color: '#6b6f78' }}>BECERİ DEĞERLENDİRME · DERECELİ PUANLAMA ANAHTARI</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          {TEACHER_CHECKS.map((label, i) => {
+            const level = s.teacher.levels[i]
+            return (
+              <div key={label} className={`rubric-row${level === 2 ? ' on' : level === 0 ? ' bad' : ''}`}>
+                <span className="rubric-label">{label}</span>
+                <div className="rubric-levels">
+                  {RUBRIC_LEVELS.map((name, l) => (
+                    <button
+                      key={name}
+                      className={`rlevel l${l}${level === l ? ' sel' : ''}`}
+                      onClick={() => dispatch({ type: 'teacherLevel', index: i, level: l as RubricLevel })}
+                    >
+                      {level === l && <Check size={16} strokeWidth={3.5} />} {name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
         </div>
         <button
           className="btn btn-primary"

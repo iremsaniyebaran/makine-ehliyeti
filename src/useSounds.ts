@@ -37,11 +37,11 @@ export function useSounds(s: State) {
     if (!p.quiz.done && s.quiz.done) sfx.success()
 
     // Öğretmen
-    if (p.teacher.checks !== s.teacher.checks) sfx.tick()
+    if (p.teacher.levels !== s.teacher.levels) sfx.tick()
     if (!p.teacher.approved && s.teacher.approved) sfx.stamp()
 
-    // Usta
-    if (p.usta.open !== s.usta.open && s.usta.open === 'pres') sfx.warn()
+    // Usta öğretici
+    if (p.usta.open !== s.usta.open && s.usta.open) sfx.warn()
     if (p.usta.steps !== s.usta.steps) {
       if (!ustaLogged(p) && ustaLogged(s)) sfx.chime()
       else sfx.tick()

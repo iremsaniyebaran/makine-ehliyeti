@@ -21,37 +21,39 @@ export const SCRIPT: [number, Action][] = [
   [700, { type: 'start' }], // 2,8 sn delme, sonra "Delik açıldı"
   [4400, { type: 'next' }],
 
-  // Sınav: 5 soru
-  [1200, { type: 'pick', option: 1 }],
+  // Sınav: 5 soru (2. soru görselli tehlike algı sorusu)
+  [1500, { type: 'pick', option: 1 }],
   [1200, { type: 'quizNext' }],
+  [1500, { type: 'pick', option: 1 }],
+  [1300, { type: 'quizNext' }],
   [900, { type: 'pick', option: 1 }],
-  [1100, { type: 'quizNext' }],
+  [900, { type: 'quizNext' }],
   [900, { type: 'pick', option: 1 }],
-  [1100, { type: 'quizNext' }],
-  [900, { type: 'pick', option: 1 }],
-  [1100, { type: 'quizNext' }],
+  [900, { type: 'quizNext' }],
   [900, { type: 'pick', option: 0 }],
-  [1100, { type: 'quizNext' }],
-  [2000, { type: 'next' }],
+  [1000, { type: 'quizNext' }],
+  [1800, { type: 'next' }],
 
-  // Öğretmen onayı (onaydan sonra uygulama kendiliğinden ehliyete geçer)
-  [1300, { type: 'teacherCheck', index: 0 }],
-  [450, { type: 'teacherCheck', index: 1 }],
-  [450, { type: 'teacherCheck', index: 2 }],
+  // Öğretmen onayı: rubrikte her ölçüt "Yeterli" (onaydan sonra kendiliğinden ehliyete geçer)
+  [1300, { type: 'teacherLevel', index: 0, level: 2 }],
+  [450, { type: 'teacherLevel', index: 1, level: 2 }],
+  [450, { type: 'teacherLevel', index: 2, level: 2 }],
   [700, { type: 'approve' }],
 
   // Ehliyet kartı (≈4 sn göründükten sonra staja)
-  [5600, { type: 'next' }],
+  [5400, { type: 'next' }],
 
-  // Usta ekranı
-  [1600, { type: 'ustaOpen', id: 'pres' }],
-  [1500, { type: 'ustaStep', index: 0 }],
-  [380, { type: 'ustaStep', index: 1 }],
-  [380, { type: 'ustaStep', index: 2 }],
-  [380, { type: 'ustaStep', index: 3 }],
-  [380, { type: 'ustaStep', index: 4 }],
-  [380, { type: 'ustaStep', index: 5 }],
-  [2600, { type: 'next' }],
+  // Usta öğretici ekranı: önce yasak pres, sonra gözetimli testere
+  [1400, { type: 'ustaOpen', id: 'pres' }],
+  [2600, { type: 'ustaOpen', id: null }],
+  [500, { type: 'ustaOpen', id: 'testere' }],
+  [1300, { type: 'ustaStep', index: 0 }],
+  [330, { type: 'ustaStep', index: 1 }],
+  [330, { type: 'ustaStep', index: 2 }],
+  [330, { type: 'ustaStep', index: 3 }],
+  [330, { type: 'ustaStep', index: 4 }],
+  [330, { type: 'ustaStep', index: 5 }],
+  [2400, { type: 'next' }],
 ]
 
 export const SCRIPT_TAIL_MS = 4500 // kapanış kartının ekranda kalma süresi

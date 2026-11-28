@@ -15,6 +15,7 @@ import {
   ClipboardList,
 } from 'lucide-react'
 import DrillPress from '../components/DrillPress'
+import { MEB_PROGRAM } from '../config'
 import { BLOCK_REASONS, CHECKS, MISTAKE_LABEL, PPE, type CheckKey, type PpeKey } from '../state'
 import type { SceneProps } from './types'
 
@@ -44,7 +45,10 @@ export default function Prep({ s, dispatch }: SceneProps) {
         <div className={`status-badge ${badge.cls}`}>
           <span className="led" /> {badge.text}
         </div>
-        <div className="module-label">MODÜL 1 · SÜTUNLU MATKAP</div>
+        <div className="module-label">
+          MODÜL 1 · SÜTUNLU MATKAP
+          <small>{MEB_PROGRAM}</small>
+        </div>
         <DrillPress
           machine={machine}
           guardClosed={s.checks.kapak}

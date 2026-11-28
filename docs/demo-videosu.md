@@ -1,6 +1,6 @@
 # 1 dakikalık demo videosu
 
-Uygulamanın içinde bir **otomatik demo** var (`P` tuşu). Bütün akışı yaklaşık 52 saniyede, her seferinde aynı zamanlamayla oynatır ve altyazıları ekranda gösterir. Video için en temiz yol budur. Elle tıklayarak kaydetmek de mümkün.
+Uygulamanın içinde bir **otomatik demo** var (`P` tuşu). Bütün akışı yaklaşık 55 saniyede, her seferinde aynı zamanlamayla oynatır ve altyazıları ekranda gösterir. Video için en temiz yol budur. Elle tıklayarak kaydetmek de mümkün.
 
 ## Senaryo (otomatik demonun zamanlaması)
 
@@ -11,11 +11,11 @@ Uygulamanın içinde bir **otomatik demo** var (`P` tuşu). Bütün akışı yak
 | 0:06–0:11 | Eldivenle çalıştırır: makine sarsılır, acil stop yanar, uyarı kartı | Dönen makinede eldiven kullanılmaz. Simülasyon durduruyor ve nedenini anlatıyor. |
 | 0:11–0:15 | Eldiveni çıkarır, gözlüğü takar, kapağı kapatır, parçayı mengeneye bağlar, anahtarı çıkarır | Önce simülasyon… |
 | 0:15–0:19 | Matkap iner, talaş çıkar, delik açılır | Doğru hazırlık: gözlük, toplanmış saç, kapalı koruyucu, mengenede parça. |
-| 0:19–0:32 | 5 soruluk sınav, sonuç 5/5 | Kapsamlı sınav: her cevapta anında geri bildirim. |
-| 0:32–0:36 | Öğretmen paneli, 3 kontrol, “ONAYLANDI” mührü | Öğretmen, gözetimli ilk kullanımı kontrol edip onaylıyor. |
-| 0:36–0:40 | Ehliyet kartı: sütunlu matkap kilitten “Yeni · Ehliyetli”ye döner | Matkap ehliyeti açıldı. Okul atölyesinde ve stajda geçerli. |
-| 0:40–0:48 | Usta ekranı: pres kırmızı, rehber açılır, 6 adım işaretlenir, kayıt okula gider | Pres için ehliyeti yok: usta onu yalnız bırakmıyor… |
-| 0:48–0:52 | Kapanış kartı | Hiçbir çocuk, kullanmayı öğrenmediği bir makinenin başında yalnız kalmasın. |
+| 0:19–0:32 | 5 soruluk sınav (kazanım satırı, kritik soru etiketi, görselli tehlike sorusu), sonuç 5/5 | Her soru bir MEB kazanımına bağlı. Kritik soruda tek hata sınavı bitirir. |
+| 0:32–0:36 | Öğretmen paneli, rubrikte 3 ölçüt “Yeterli”, “ONAYLANDI” mührü | Öğretmen, gözetimli ilk kullanımı dereceli puanlama anahtarıyla değerlendiriyor. |
+| 0:36–0:40 | Ehliyet kartı: sütunlu matkap kilitten “Yeni · Ehliyetli”ye döner, pres “18 yaş altına yasak” | Matkap ehliyeti açıldı. Veliye bildirildi; okul atölyesinde ve stajda geçerli. |
+| 0:40–0:50 | Usta öğretici ekranı: pres açılır (yasak), kapanır; şerit testere rehberi açılır, 6 adım işaretlenir, kayıt koordinatör öğretmene gider | Pres 18 yaş altına yasak… Testere için ehliyeti yok: usta öğretici onu yalnız bırakmıyor… |
+| 0:50–0:55 | Kapanış kartı | Hiçbir çocuk, kullanmayı öğrenmediği bir makinenin başında yalnız kalmasın. |
 
 Zamanlamaları değiştirmek için: `src/autoplay.ts`. Her satır “bir önceki adımdan sonra kaç milisaniye bekle, sonra ne yap” demek.
 
