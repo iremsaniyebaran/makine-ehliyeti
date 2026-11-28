@@ -28,7 +28,7 @@ Sunumdaki ana cümle: *"Araba kullanmak için ehliyet istiyoruz ama 15 yaşında
 - **Gerçekçi fotoğraf ve videolar.** Görseller Gemini, videolar Flow ile üretildi. Yeni görsel gerekirse prompt yaz ve ekip üretsin. Ekibin üretmediği bir görseli video karesi olarak isteme; videodan kare gerekiyorsa sen çıkar.
 - **Parçaya tıklayınca fotoğraf büyür ve kısa açıklama çıkar.**
 - **Akış:** hazırlık → makine kontrolü → büküm → tehlike algı testi → kriz anı → teorik sorular → ehliyet.
-- **Kriz anı (28 Kas'ta eklendi):** arıza anında doğru eylemleri doğru sırayla seçme. İçerik `CRISIS` (data.ts), değerlendirme `evaluateCrisis` (scenes/Kriz.tsx), hatalar `kriz-` önekiyle `run.mistakes`'e girer; rapor bunları ayrı bölümde gösterir. İpucu yok: kartlar aynı görünür, kart sayısı yazmaz, geri bildirim yalnızca raporda.
+- **Kriz anı (28 Kas'ta eklendi):** arıza anında doğru eylemleri doğru sırayla seçme. Kontrol sahnesi gibi `X01-kriz` fotoğrafında tıklanabilir noktalarla çalışır; nokta, eylem ve tıklama alanları `CRISIS` (data.ts) içinde. Değerlendirme `evaluateCrisis` (scenes/Kriz.tsx), hatalar `kriz-` önekiyle `run.mistakes`'e girer; rapor bunları ayrı bölümde gösterir. İpucu yok: noktalar aynı görünür ve seçilince işaretlenmez, düğme sırası karışır, eylem sayısı yazmaz, geri bildirim yalnızca raporda. Hortum, yağ, arkadaş ve kapı pencerelerindeki yakın planlar (`X02–X05`) X01'den kırpıldı. `public/gorseller/X01-kriz.png` sohbete yapıştırılan kopyadan kaydedildi; ekibin orijinal dosyası varsa onunla değiştirilmeli.
 
 ## Teknik durum
 - **Repo:** github.com/iremsaniyebaran/makine-ehliyeti, çalışılan dal **`meb-revize`**. `main` İrem'in ilk sürümü (sütunlu matkap); dokunma.

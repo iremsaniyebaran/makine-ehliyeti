@@ -134,8 +134,8 @@ export const HAZARDS: Hazard[] = [
     boxes: [[0.28, 0.06, 0.47, 0.92]],
   },
   {
-    img: 'H02-pedal-koridorda', title: 'Korumasız pedal yürüme yolunda',
-    why: 'Koruma kapağı olmayan pedala, yoldan geçen biri kazara basabilir. Arda Tonbul’un ölümüne yol açan kazada da pedala kazara basıldığı aktarılıyor.',
+    img: 'H02-pedal-koridorda', title: 'Pedal ve kablosu yürüme yolunda',
+    why: 'Pedal yürüme yolunun ortasında, kablosu yerde serbest duruyor. Biri kabloya takılıp düşebilir ya da pedala kazara basabilir. Pedal operatörün önünde sabit durur, kablo yoldan geçmez.',
     boxes: [[0.54, 0.58, 0.95, 0.95], [0.27, 0.0, 0.36, 0.5]],
   },
   {
@@ -211,41 +211,49 @@ export const QUIZ_PASS = 5
 
 // ---------- Kriz anı (tehlike algısı ile teorik sınav arasında) ----------
 // Öğrenciye makineyi öğretmiyoruz; arıza anında doğru şeyleri doğru sırayla yapıp yapamadığını ölçüyoruz.
-// Sahnede hiçbir ipucu yok: kartlar aynı görünür, kaç kart seçileceği yazmaz, doğru/yanlış geri bildirimi verilmez.
-// Kart metinleri benzer uzunlukta ve aynı tonda yazıldı; "hemen", "güvenli" gibi kelimeler iki tarafa da dağıtıldı.
+// X01 fotoğrafındaki noktalara tıklanır, açılan pencereden eylem seçilir. Hiçbir ipucu yok: noktalar aynı görünür,
+// seçilen nokta işaretlenmez, eylem düğmelerinin sırası her açılışta karışır, kaç eylem seçileceği yazmaz.
 
-export type CrisisId = 'A1' | 'A2' | 'A3' | 'A4' | 'A5' | 'A6' | 'T1' | 'T2' | 'T3' | 'T4' | 'T5' | 'T6'
+export type CrisisId = 'A1' | 'A2' | 'A3' | 'A4' | 'A5' | 'A6' | 'T1' | 'T2' | 'T3' | 'T4' | 'T5' | 'T6' | 'T7'
 
-export interface CrisisCard {
+export interface CrisisAction {
   id: CrisisId
   text: string
-  trap?: { critical: boolean; why: string } // yalnızca tuzak kartlarda
+  trap?: { critical: boolean; why: string } // yalnızca tuzak eylemlerde
+}
+
+export interface CrisisPoint {
+  id: string
+  name: string
+  img: string
+  box: [number, number, number, number]
+  boxes?: [number, number, number, number][]
+  actions: CrisisId[]
 }
 
 export const CRISIS = {
   seconds: 40,
-  video: 'V01-bukum-dongusu',
-  after: 'V01b-son-kare',
+  photo: 'X01-kriz',
   scenario: [
     'Okul atölyesinde abkant preste büküm yapıyorsun. Pedalı bıraktın ama bıçak inmeye devam ediyor ve makinenin sağ yanındaki hidrolik hortumdan basınçlı yağ fışkırıyor.',
     'Yanındaki arkadaşın ne olduğunu görmek için makineye doğru yaklaşıyor.',
   ],
-  task: 'Ne yaparsın? Yapacağın eylemleri, yapacağın sırayla seç. Hazır olunca "Bitirdim" de.',
+  task: 'Fotoğraftaki noktalara tıklayarak yapacağın eylemleri, yapacağın sırayla seç. Hazır olunca "Bitirdim" de.',
   intro: 'Bir arıza anı. Ne yapacağına ve hangi sırayla yapacağına sen karar vereceksin.',
   done: 'Kararların kaydedildi. Değerlendirmeyi en sondaki raporda göreceksin.',
-  cards: [
-    { id: 'A1', text: 'Acil stop butonuna basarak makinenin bütün hareketini durdururum.' },
+  actions: [
+    { id: 'A1', text: 'Acil stop butonuna basarım.' },
     { id: 'A2', text: 'Arkadaşımı makineden uzaklaştırır, ben de birkaç adım geri çekilirim.' },
     { id: 'A3', text: 'Usta öğreticiye ya da öğretmene yüksek sesle hemen haber veririm.' },
     { id: 'A4', text: 'Güvenliyse ana şalteri kapatır, kilitler ve etiketlerim.' },
-    { id: 'A5', text: 'Kimsenin makineye ve yere dökülen yağa yaklaşmasına izin vermem.' },
+    { id: 'A5', text: 'Kimsenin makineye ve yağa yaklaşmasına izin vermem.' },
     { id: 'A6', text: 'Usta öğretici gelince ne olduğunu anlatır, arızayı kayda geçiririz.' },
     {
       id: 'T1', text: 'Pedala bir kez daha basıp makinenin düzelip düzelmediğini denerim.',
       trap: { critical: true, why: 'Arızalı makine yeniden çalıştırılmaz. Pedala yeniden basmak bıçağı tekrar harekete geçirebilir.' },
     },
     {
-      id: 'T2', text: 'Bıçağın altında kalan sacı hemen elimle çekip kurtarırım.',
+      id: 'T2', text: 'Bıçağın altında kalan sacı elimle çekip kurtarırım.',
       trap: { critical: true, why: 'Makine durmuş görünse bile bıçak inebilir. Bıçak ile kalıp arasına el girmez.' },
     },
     {
@@ -253,7 +261,7 @@ export const CRISIS = {
       trap: { critical: true, why: 'Basınçlı hidrolik yağ eldivenden ve deriden içeri işleyebilir; ağır yaralanmaya yol açar. Hortuma dokunulmaz.' },
     },
     {
-      id: 'T4', text: 'Güvenli olsun diye arızayı kendim bulup onarmaya çalışırım.',
+      id: 'T4', text: 'Arızanın nereden geldiğini bulup kendim onarmaya çalışırım.',
       trap: { critical: true, why: 'Makine arızasına yalnızca yetkili kişi müdahale eder. Öğrencinin işi makineyi durdurmak ve haber vermektir.' },
     },
     {
@@ -264,7 +272,22 @@ export const CRISIS = {
       id: 'T6', text: 'Kimse kaymasın diye yerdeki yağı hemen bezle silmeye başlarım.',
       trap: { critical: false, why: 'Önce makine durdurulur ve haber verilir. Temizlik daha sonra, makine güvenli hale gelince yapılır.' },
     },
-  ] as CrisisCard[],
+    {
+      id: 'T7', text: 'Şalteri kapatıp hemen açarak makineyi sıfırlarım.',
+      trap: { critical: true, why: 'Arızalı makine yeniden çalıştırılmaz. Şalteri yeniden açmak makineye tekrar enerji verir; bıçak ve hidrolik yeniden hareket edebilir.' },
+    },
+  ] as CrisisAction[],
+  // X01 fotoğrafındaki tıklanabilir noktalar (0–1 oranları). D görseli olmayanlar için X01'den kırpılmış yakın plan (X02–X05).
+  points: [
+    { id: 'acil', name: 'Acil stop', img: 'D05-acil-stop', box: [0.482, 0.555, 0.516, 0.63], actions: ['A1'] },
+    { id: 'salter', name: 'Ana şalter', img: 'D09-ana-salter', box: [0.638, 0.535, 0.666, 0.64], actions: ['A4', 'T7'] },
+    { id: 'pedal', name: 'Pedal', img: 'D01-pedal', box: [0.468, 0.8, 0.528, 0.915], actions: ['T1'] },
+    { id: 'bicak', name: 'Bıçak ve sıkışan sac', img: 'D07-ust-bicak-alt-kalip', box: [0.37, 0.35, 0.64, 0.475], actions: ['T2', 'T4'] },
+    { id: 'hortum', name: 'Hidrolik hortum', img: 'X02-hortum', box: [0.666, 0.44, 0.72, 0.66], boxes: [[0.72, 0.44, 0.85, 0.57]], actions: ['T3'] },
+    { id: 'yag', name: 'Yerdeki yağ', img: 'X03-yag', box: [0.528, 0.84, 0.74, 0.98], boxes: [[0.42, 0.915, 0.528, 0.98]], actions: ['T6', 'A5'] },
+    { id: 'arkadas', name: 'Arkadaşın', img: 'X04-arkadas', box: [0.17, 0.23, 0.3, 0.86], actions: ['A2'] },
+    { id: 'kapi', name: 'Atölye kapısı', img: 'X05-kapi', box: [0.05, 0.29, 0.15, 0.45], actions: ['A3', 'T5', 'A6'] },
+  ] as CrisisPoint[],
   // Rapordaki doğru sıra: A2 ile A3 2. ve 3. sırada herhangi bir sırayla olabilir.
   correct: [
     { ids: ['A1'], why: 'İlk iş makineyi durdurmaktır. Acil stop bütün hareketi keser ve basılı kalır.' },

@@ -231,22 +231,18 @@ h4 { font-size: 26px; font-weight: 600; line-height: 1.3; }
 }
 
 /* ===== Kriz anı ===== */
-.kriz { height: 100%; display: grid; grid-template-columns: 460px 1fr 400px; gap: 30px; }
-.kriz-media { position: relative; border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
-.kriz-media video, .kriz-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kriz-side { gap: 18px; min-height: 0; }
 .kriz-text { font-size: 21px; line-height: 1.5; color: var(--paper); }
-.kriz-cards { position: relative; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-.kriz-cards .hz-intro { border-radius: 22px; }
-.kriz-task { font-size: 22px; line-height: 1.45; color: var(--soft); }
-.kriz-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 14px; flex: 1; min-height: 0; }
-.kriz-card { position: relative; display: flex; align-items: center; padding: 18px 20px; border-radius: 16px; background: var(--ink-3); border: 2px solid var(--line); font-size: 20px; line-height: 1.38; text-align: left; color: var(--paper); }
-.kriz-card:hover:not(:disabled) { border-color: var(--yellow); }
-.kriz-card.picked { background: var(--ink-2); color: var(--muted); border-style: dashed; }
-.kriz-card .kriz-n { position: absolute; top: 10px; right: 10px; }
-.kriz-n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--ink); font-size: 16px; font-weight: 700; }
-.kriz-order { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 22px; background: var(--ink-2); border: 1px solid var(--line); min-height: 0; }
-.kriz-order h4 { font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); }
-.kriz-order ol { list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; }
-.kriz-order li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--ink-3); font-size: 17px; line-height: 1.4; }
-.kriz-order .btn { justify-content: center; }
+.kriz-timer { display: flex; align-items: center; gap: 16px; }
+.kriz-timer .timer { font-size: 40px; min-width: 96px; text-align: right; }
+.kriz-bar { flex: 1; height: 10px; border-radius: 5px; background: var(--ink-4); overflow: hidden; }
+.kriz-bar i { display: block; height: 100%; background: var(--yellow); transition: width 1s linear; }
+.kriz-order { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 18px; background: var(--ink-2); border: 1px solid var(--line); }
+.kriz-order h4 { font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); }
+.kriz-order ol { list-style: none; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; min-height: 0; }
+.kriz-order li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--ink-3); font-size: 17px; line-height: 1.4; }
+.kriz-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--ink); font-size: 15px; font-weight: 700; }
+.kriz-side .side-foot { flex-wrap: wrap; }
+.kriz-task { position: absolute; left: 20px; top: 20px; max-width: 60%; padding: 10px 16px; border-radius: 12px; background: rgba(17, 19, 23, 0.82); font-size: 18px; line-height: 1.4; color: var(--paper); pointer-events: none; }
+.kriz-done { background: rgba(17, 19, 23, 0.78); }
 .rep-sub { font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-top: 6px; }

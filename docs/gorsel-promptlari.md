@@ -249,7 +249,7 @@ Her fotoğrafta tek bir ana tehlike var, yeri promptta yazıyor. Tıklanacak ala
 Photorealistic eye-level photograph in a vocational school metal workshop, a light grey hydraulic press brake with yellow safety accents, natural workshop lighting, no faces, no text, no logos, 16:9. On the left edge of the working area, the vertical safety light curtain column has its lenses covered with grey duct tape. Everything else looks normal.
 ```
 
-**`H02-pedal-koridorda.png`** (Korumasız pedal yürüme yolunda)
+**`H02-pedal-koridorda.png`** (Pedal ve kablosu yürüme yolunda; üretilen görselde pedalın kapağı var)
 ```
 Photorealistic eye-level photograph in a vocational school metal workshop, a light grey hydraulic press brake with yellow safety accents, natural workshop lighting, no faces, no text, no logos, 16:9. In the lower right of the image, the foot pedal without its protective cover lies in the walkway beside the machine, where someone could step on it by accident.
 ```
@@ -336,7 +336,7 @@ Use the provided image as the first frame. Starting exactly on the provided imag
 
 ## Kriz anı (isteğe bağlı)
 
-Kriz anı sahnesi şimdilik büküm videosunu (V01) ve `V01b-son-kare` görselini kullanıyor. Arızayı gerçekten göstermek isterseniz aşağıdaki videoyu Flow ile üretin. Kanlı ya da korkutucu bir şey olmayacak: insan yok, sadece makine ve yağ.
+Kriz anı sahnesi artık `X01-kriz` fotoğrafını kullanıyor. Sahneye hareket eklemek isterseniz aşağıdaki videoyu Flow ile üretin (şu an kullanılmıyor). Kanlı ya da korkutucu bir şey olmayacak: insan yok, sadece makine ve yağ.
 
 **`V07-hortum-arizasi.mp4`**
 - **İlk kare:** `public/img/V01-son-kare.jpg` (bıçak inmiş, sac bükülmüş kare)

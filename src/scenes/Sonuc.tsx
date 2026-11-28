@@ -77,7 +77,7 @@ export default function Sonuc({ run, restart }: SceneProps) {
             <div className="rep-sub">Senin sıran{run.crisisTimedOut && ' · süre doldu'}</div>
             {run.crisisOrder.length === 0 && <p className="muted small">Hiç eylem seçmedin.</p>}
             {run.crisisOrder.map((id, i) => {
-              const card = CRISIS.cards.find((c) => c.id === id)!
+              const card = CRISIS.actions.find((c) => c.id === id)!
               const cls = card.trap ? (card.trap.critical ? ' crit' : '') : ' ok'
               return (
                 <div key={id} className={`rep${cls}`}>
@@ -94,7 +94,7 @@ export default function Sonuc({ run, restart }: SceneProps) {
               <div key={i} className="rep ok">
                 <CircleCheckBig size={24} />
                 <div>
-                  <b>{i + 1}. {s.ids.map((id: CrisisId) => CRISIS.cards.find((c) => c.id === id)!.text).join(' / ')}</b>
+                  <b>{i + 1}. {s.ids.map((id: CrisisId) => CRISIS.actions.find((c) => c.id === id)!.text).join(' / ')}</b>
                   <span>{s.why}</span>
                 </div>
               </div>
