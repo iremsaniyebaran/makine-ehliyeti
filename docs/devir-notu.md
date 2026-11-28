@@ -38,10 +38,10 @@ Sunumdaki ana cümle: *"Araba kullanmak için ehliyet istiyoruz ama 15 yaşında
 - **Geçme:** kritik hata yok, tehlike en az 4/6, sınav en az 5/6 ve kritik sorular doğru.
 - **Kısayollar:** Shift + ←/→ sahne, F tam ekran, M ses.
 - **Node.js'siz paket:** `python tools/build_artifact.py` → `dist-artifact/` (tek HTML; React 18 UMD, framer-motion 11, lucide 0.460 ve Babel CDN'den; kod tarayıcıda derlenir). Claude artifact'i bu paketle yayınlandı.
-- **Doğrulanmamış:** Kod `npm run dev` ile hiç çalıştırılmadı (önceki makinede Node.js yoktu). İlk iş olarak `npm install && npm run dev && npm run build` çalıştır, TypeScript hatası varsa düzelt.
+- **Doğrulandı (28 Kas 2026):** Node 24 ile `npm install`, `npm run build` (tsc dahil) ve `npm run dev` hatasız çalıştı; bütün sahneler tarayıcıda açıldı, konsolda hata yok.
 
 ## Açık işler (öncelik sırasıyla)
-1. `npm run dev` ve `npm run build` ile doğrula, hataları düzelt.
+1. ~~`npm run dev` ve `npm run build` ile doğrula, hataları düzelt.~~ Bitti (28 Kas), hata çıkmadı.
 2. 60 saniyelik demo videosu için akış: eski otomatik demo (P tuşu) kaldırıldı. Gerekirse yeniden ekle ya da ekibin elle kayıt yapabilmesi için akışı hızlandır.
 3. `docs/sunum.md` ve `YAPILACAKLAR.md` hâlâ sütunlu matkap sürümünü anlatıyor; abkant prese ve yukarıdaki doğrulanmış bilgilere göre güncelle.
 4. İsteğe bağlı: usta öğretici ekranı (QR okutunca öğrencinin ehliyetleri, ehliyeti olmayan makinede gözetimli kullanım), öğretmen onay ekranı, veli bildirimi.
