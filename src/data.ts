@@ -307,3 +307,19 @@ export const CRISIS = {
     a6Missing: { title: 'Arızayı bildirip kayda geçirmedin', why: 'Ne olduğu anlatılmazsa arıza giderilmeden makine yeniden kullanılabilir.' },
   },
 }
+
+// ---------- Kilitle-etiketle (Makine kontrolü · ana şalter) ----------
+// Video yok: D09 (açık) → E05a (kapalı) → E05 (kilitli) fotoğrafları ve üstüne Türkçe etiket kartı.
+// tag: E05 fotoğrafındaki etiketin yeri (0–1 oranları).
+export const LOCKOUT = {
+  open: 'D09-ana-salter',
+  off: 'E05a-salter-kapali',
+  locked: 'E05-salter-kilitli',
+  tag: { left: 0.567, top: 0.655, width: 0.14, height: 0.32 },
+  tagLines: ['TEHLİKE', 'ÇALIŞTIRMAYIN', 'Kalıp kontrolü', 'Öğrenci adı'],
+  steps: [
+    { title: '1 · Şalteri kapat', text: 'Şalter kapatıldı (0 / OFF).' },
+    { title: '2 · Kilitle', text: 'Kilit takıldı. Anahtar sende kalır, başkası açamaz.' },
+    { title: '3 · Etiketle', text: 'Etiket asıldı: kimin, neden kilitlediği yazılı.' },
+  ],
+}

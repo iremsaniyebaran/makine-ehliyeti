@@ -315,12 +315,7 @@ Use the provided image as the first frame. Keep the camera completely still and 
 Use the provided image as the first frame. Keep the camera completely still and the pedal exactly as in the image. A foot in a black steel-toe safety boot slides in from the front under the protective cover and presses the pedal down. No text. 3 seconds.
 ```
 
-**`V05-kilitle-etiketle.mp4`** (kilitle-etiketle adımı)
-- **İlk kare:** `D09-ana-salter.png` (listede 2. maddede ürettireceğiniz görsel)
-- **Son kare:** yok, boş bırakın
-```
-Use the provided image as the first frame. Keep the camera completely still and the cabinet exactly as in the image. A hand in a grey work glove turns the main rotary power switch to OFF, then hangs a red lockout padlock through it, clicks it shut, and attaches a blank red and white tag with no text. No faces. 5 seconds.
-```
+**Kilitle-etiketle:** video yerine fotoğraflar kullanılıyor: `D09-ana-salter` (açık) → `E05a-salter-kapali` (kapalı) → `E05-salter-kilitli` (asma kilit ve etiket); şalter videoları (V05) çıkarıldı çünkü video modelleri asma kilidi düzgün çizemiyor.
 
 **`V06-atolye-giris.mp4`** (açılış)
 - **İlk kare:** `docs/video-kareleri/V06-ILK-KARE.jpg` (hazır, bıçağı düzeltilmiş M01)

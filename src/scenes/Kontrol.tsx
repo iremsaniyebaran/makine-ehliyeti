@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { motion } from 'motion/react'
 import { ArrowRight, Eye, Lock } from 'lucide-react'
-import { CHECKS, img, vid, type CheckId, type CheckPoint } from '../data'
+import { CHECKS, LOCKOUT, img, vid, type CheckId, type CheckPoint } from '../data'
 import { Btn, Clip, Eyebrow, Modal } from '../ui'
 import { sfx } from '../sound'
 import type { SceneProps } from '../types'
@@ -40,6 +41,19 @@ export default function Kontrol({ run, addMistake, update, next }: SceneProps) {
     afterRef.current = undefined
   }
 
+  // Kilitle-etiketle: video yok, üç fotoğraf ve etiket kartı (LOCKOUT). 0 = başlamadı, 1–3 = adımlar.
+  const [lockStep, setLockStep] = useState(0)
+  const timers = useRef<number[]>([])
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+  const at = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms))
+  const runLockout = () => {
+    setLockStep(1)
+    sfx.tick()
+    at(1300, () => { setLockStep(2); sfx.stamp() })
+    at(2500, () => { setLockStep(3); sfx.tick() })
+    at(3700, () => { setLockStep(0); setLocked(true); mark('salter') })
+  }
+
   const actions = (c: CheckPoint) => {
     switch (c.id) {
       case 'salter':
@@ -52,10 +66,17 @@ export default function Kontrol({ run, addMistake, update, next }: SceneProps) {
               </Btn>
             )}
           </div>
+        ) : lockStep > 0 ? (
+          <div className="col lock-steps">
+            {LOCKOUT.steps.slice(0, lockStep).map((s) => (
+              <motion.div key={s.title} className="lock-step" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
+                <b>{s.title}</b>
+                <span>{s.text}</span>
+              </motion.div>
+            ))}
+          </div>
         ) : (
-          <Btn onClick={() => play('V05-kilitle-etiketle', () => { sfx.stamp(); setLocked(true); mark('salter') })}>
-            Kapat, kilitle ve etiketle
-          </Btn>
+          <Btn onClick={runLockout}>Kapat, kilitle ve etiketle</Btn>
         )
       case 'kalip': {
         const touch = () => {
@@ -172,7 +193,11 @@ export default function Kontrol({ run, addMistake, update, next }: SceneProps) {
             {playing ? (
               <Clip className="detail-media" src={vid(playing)} onEnd={onClipEnd} />
             ) : (
-              <img className="detail-media" src={img(open.id === 'perde' ? perdeImg : open.id === 'salter' && locked ? 'M04-pres-kilitli' : open.img)} alt="" />
+              open.id === 'salter' ? (
+                <LockoutMedia step={locked ? 3 : lockStep} settled={locked} />
+              ) : (
+                <img className="detail-media" src={img(open.id === 'perde' ? perdeImg : open.img)} alt="" />
+              )
             )}
             <div className="detail-text">
               <Eyebrow>Kontrol noktası</Eyebrow>
@@ -184,6 +209,47 @@ export default function Kontrol({ run, addMistake, update, next }: SceneProps) {
           </div>
         )}
       </Modal>
+    </div>
+  )
+}
+
+// Şalterin üç hali üst üste: D09 (açık) → E05a (kapalı, sallanır) → E05 (kilitli, oturur) → etiket kartı.
+// settled: şalter zaten kilitliyse animasyonsuz gösterilir.
+function LockoutMedia({ step, settled }: { step: number; settled: boolean }) {
+  const t = LOCKOUT.tag
+  return (
+    <div className="lock-media">
+      <motion.div
+        className="lock-frame"
+        animate={step === 1 && !settled ? { rotate: [-1, 1, 0] } : { rotate: 0 }}
+        transition={{ duration: 0.3 }}
+      >
+        <img src={img(LOCKOUT.open)} alt="Ana şalter" />
+        <motion.img src={img(LOCKOUT.off)} alt="" initial={false} animate={{ opacity: step >= 1 ? 1 : 0 }} transition={{ duration: settled ? 0 : 0.5 }} />
+        {step >= 2 && (
+          <motion.img
+            src={img(LOCKOUT.locked)}
+            alt=""
+            initial={settled ? false : { opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4 }}
+          />
+        )}
+        {step >= 3 && (
+          <motion.div
+            className="lock-tag"
+            style={{ left: `${t.left * 100}%`, top: `${t.top * 100}%`, width: `${t.width * 100}%`, height: `${t.height * 100}%` }}
+            initial={settled ? false : { opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <b>{LOCKOUT.tagLines[0]}</b>
+            <b>{LOCKOUT.tagLines[1]}</b>
+            <span>{LOCKOUT.tagLines[2]}</span>
+            <span>{LOCKOUT.tagLines[3]}</span>
+          </motion.div>
+        )}
+      </motion.div>
     </div>
   )
 }
