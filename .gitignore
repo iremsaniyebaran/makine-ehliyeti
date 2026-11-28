@@ -5,3 +5,4 @@ dist
 Thumbs.db
 *.log
 video/*.mp4
+dist-artifact/
