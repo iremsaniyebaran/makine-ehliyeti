@@ -26,6 +26,8 @@ Eğitim Teknolojileri Hackathonu · 28–29 Kasım 2026
 
 Altyazılar uygulamanın içinde, sahneye ve duruma göre değişir. Video kaydında ayrıca altyazı eklemeye gerek yoktur.
 
+**Ses efektleri** de uygulamanın içinde: düğme tıkları, sahne geçişleri, motor uğultusu ve delme sesi, kazada acil stop ve siren, eksik hazırlıkta uyarı, sınavda doğru/yanlış sesi, onay mührü, ehliyetin açılma akoru, usta ekranındaki uyarı. Hepsi tarayıcıda anında üretilir (Web Audio API), ses dosyası ya da telifli içerik yoktur. Tarayıcılar sesi ancak sayfaya bir kez tıkladıktan ya da bir tuşa bastıktan sonra açar.
+
 ## Çalıştırma
 
 Gerekenler: [Node.js](https://nodejs.org) 20 veya üstü.
@@ -53,6 +55,7 @@ npm run preview   # derlenmiş hali yerelde açar
 | `→` / `PageDown` | Sonraki sahne |
 | `←` / `PageUp` | Önceki sahne |
 | `P` | **Otomatik demo:** bütün akışı yaklaşık 52 saniyede, her seferinde aynı zamanlamayla oynatır. Video kaydı için. |
+| `M` | Sesi aç/kapat |
 | `R` | Baştan başlat |
 | `C` | Altyazıyı aç/kapat |
 | `H` | Sağ alttaki kısayol ipuçlarını gizle (kayıttan önce bas) |
@@ -67,6 +70,8 @@ src/
   state.ts            Bütün veriler (sorular, öğrenciler, makineler) ve durum makinesi
   autoplay.ts         Otomatik demo senaryosu ve zamanlamaları
   config.ts           Ekip adı (sunumdan önce değiştirin)
+  sound.ts            Ses efektleri (Web Audio, dosyasız)
+  useSounds.ts        Hangi durumda hangi sesin çalacağı
   App.tsx             Sahne ölçekleme, sahne geçişleri, klavye, otomatik demo
   styles.css          Tasarım sistemi (renkler sunum destesiyle aynı)
   components/

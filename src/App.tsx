@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Caption, Hints, TopBar } from './components/Chrome'
 import { SCENES, captionFor, initState, reducer, type Action, type SceneId } from './state'
 import { SCRIPT, SCRIPT_TAIL_MS } from './autoplay'
+import { setMuted, unlockAudio } from './sound'
+import { useSounds } from './useSounds'
 import type { SceneProps } from './scenes/types'
 import Intro from './scenes/Intro'
 import Prep from './scenes/Prep'
@@ -40,6 +42,20 @@ export default function App() {
   const [s, dispatch] = useReducer(reducer, undefined, () => initState())
   const scale = useStageScale()
   const scene = SCENES[s.scene]
+
+  // ----- Ses -----
+  const [muted, setMutedState] = useState(false)
+  useSounds(s)
+  useEffect(() => {
+    // Tarayıcı sesi ilk tıklama ya da tuş basımında açar.
+    window.addEventListener('pointerdown', unlockAudio)
+    window.addEventListener('keydown', unlockAudio)
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudio)
+      window.removeEventListener('keydown', unlockAudio)
+    }
+  }, [])
+  useEffect(() => setMuted(muted), [muted])
 
   // ----- Otomatik demo -----
   const [playing, setPlaying] = useState(false)
@@ -99,7 +115,8 @@ export default function App() {
       } else if (k === 'p') {
         if (playing) stop()
         else void play()
-      } else if (k === 'c') dispatch({ type: 'captions' })
+      } else if (k === 'm') setMutedState((m) => !m)
+      else if (k === 'c') dispatch({ type: 'captions' })
       else if (k === 'h') dispatch({ type: 'hints' })
       else if (k === 'f') {
         if (document.fullscreenElement) void document.exitFullscreen()
@@ -133,7 +150,7 @@ export default function App() {
         </AnimatePresence>
 
         <Caption text={captionFor(s)} on={s.captions} />
-        {s.hints && <Hints playing={playing} />}
+        {s.hints && <Hints playing={playing} muted={muted} />}
       </div>
     </div>
   )

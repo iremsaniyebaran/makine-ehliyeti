@@ -53,12 +53,13 @@ export function Caption({ text, on }: { text: string; on: boolean }) {
   )
 }
 
-export function Hints({ playing }: { playing: boolean }) {
+export function Hints({ playing, muted }: { playing: boolean; muted: boolean }) {
   return (
     <div className="hints">
       {playing && <span className="rec">● OTOMATİK DEMO</span>}
       <span><b>← →</b> sahne</span>
       <span><b>P</b> otomatik demo</span>
+      <span><b>M</b> {muted ? 'ses kapalı' : 'ses açık'}</span>
       <span><b>C</b> altyazı</span>
       <span><b>R</b> baştan</span>
       <span><b>F</b> tam ekran</span>

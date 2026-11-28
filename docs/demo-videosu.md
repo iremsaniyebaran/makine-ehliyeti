@@ -24,12 +24,15 @@ Zamanlamaları değiştirmek için: `src/autoplay.ts`. Her satır “bir önceki
 1. Bilgisayarın ekran çözünürlüğü 1920×1080 olsun. Tarayıcı yakınlaştırması %100 (`Ctrl+0`).
 2. Bildirimleri kapat: Windows’ta “Rahatsız etmeyin”.
 3. Uygulamayı aç (`npm run dev`, sonra `http://localhost:5173`).
-4. Sırayla bas: `F` (tam ekran), `H` (ipuçlarını gizle), `R` (baştan başlat).
-5. Kaydı başlat. İki seçenek:
-   - **Windows ekran kaydı:** `Win + Alt + R` (Xbox Game Bar). Kayıtlar `Videolar\Yakalamalar` klasörüne düşer.
-   - **OBS Studio:** “Ekran yakalama” kaynağı, 1920×1080, 30 fps.
-6. `P` tuşuna bas. Fareye ve klavyeye dokunma.
-7. Kapanış kartı birkaç saniye ekranda kaldıktan sonra kaydı durdur.
+4. Sırayla bas: `F` (tam ekran), `H` (ipuçlarını gizle), `R` (baştan başlat). Tuşa basmak tarayıcının sesini de açar.
+5. Bilgisayarın sesini orta seviyeye getir, diğer bütün ses çıkaran uygulamaları kapat (müzik, bildirim, toplantı).
+6. Kaydı başlat. İki seçenek:
+   - **Windows ekran kaydı:** `Win + Alt + R` (Xbox Game Bar). Sistem sesini de kaydeder; mikrofonu kapalı tut. Kayıtlar `Videolar\Yakalamalar` klasörüne düşer.
+   - **OBS Studio:** “Ekran yakalama” kaynağı, 1920×1080, 30 fps. Ses karıştırıcıda “Masaüstü sesi” açık, “Mikrofon” kapalı olsun.
+7. `P` tuşuna bas. Fareye ve klavyeye dokunma.
+8. Kapanış kartı birkaç saniye ekranda kaldıktan sonra kaydı durdur.
+
+Sesler: düğme tıkları, sahne geçişi, motor ve delme sesi, kazada acil stop ve siren, sınavda doğru sesi, onay mührü, ehliyet akoru, usta uyarısı. Sesi istemezsen `M` ile kapat.
 
 ## Kayıt: elle tıklayarak
 
@@ -39,7 +42,7 @@ Senaryo tablosundaki sırayı izleyin. Fare imleci videoda görünür, bu da “
 
 1. Clipchamp’i aç, videoyu sürükle.
 2. Baştaki ve sondaki fazlalığı kes. Toplam süre en fazla 60 saniye.
-3. İsteğe bağlı: “İçerik kitaplığı → Müzik” bölümünden telifsiz, sakin bir parça ekle, ses düzeyini %15–20’ye indir.
+3. İsteğe bağlı: “İçerik kitaplığı → Müzik” bölümünden telifsiz, sakin bir parça ekle, ses düzeyini %10–15’e indir. Ses efektleri müziğin üstünde net duyulmalı.
 4. **Dışa aktar → 1080p.** Dosya adı: `makine-ehliyeti-demo.mp4`.
 5. Dosya boyutu büyükse (100 MB üstü), 720p ile tekrar dışa aktar.
 
@@ -47,6 +50,7 @@ Senaryo tablosundaki sırayı izleyin. Fare imleci videoda görünür, bu da “
 
 - [ ] Süre 60 saniyenin altında
 - [ ] Altyazılar baştan sona okunuyor
+- [ ] Ses efektleri duyuluyor, patlama ya da cızırtı yok, mikrofon sesi girmemiş
 - [ ] Kısayol ipuçları (sağ alt) görünmüyor
 - [ ] Bildirim, imleç takılması ya da pencere kenarı görünmüyor
 - [ ] Kapanış kartında ekip adı doğru

@@ -56,7 +56,6 @@ Metinler hazır: [docs/sunum.md](docs/sunum.md)
 
 ## 7. Vakit kalırsa (isteğe bağlı)
 
-- [ ] Simülasyona ses efektleri (makine sesi, acil stop sireni)
 - [ ] İkinci modül: torna ya da şerit testere
 - [ ] Uygulamayı Vercel’e yükleyip jüriye çalışan bir link vermek
 - [ ] Ehliyet kartını PDF olarak indirme
