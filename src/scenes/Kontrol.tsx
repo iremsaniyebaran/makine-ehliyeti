@@ -80,7 +80,6 @@ export default function Kontrol({ run, addMistake, update, next }: SceneProps) {
               <span>· Bıçak ile kalıp aynı hizada</span>
             </div>
           )
-        if (locked) return <Btn onClick={touch}>Bağlantıları elle kontrol et</Btn>
         return (
           <div className="col">
             <p>Bıçağın ve kalıbın sıkı bağlı olup olmadığını elle kontrol etmen gerekiyor. Ne yaparsın?</p>
@@ -126,6 +125,8 @@ export default function Kontrol({ run, addMistake, update, next }: SceneProps) {
     setOpen(c)
     if (c.id === 'panel') mark('panel')
     if (c.id === 'pedal') mark('pedal')
+    // Şalter kilitliyse kalıp güvenle elle kontrol edilmiş sayılır; ekstra tıklama istemeyiz.
+    if (c.id === 'kalip' && locked) mark('kalip')
   }
 
   const perdeImg = run.perdeReported ? 'D03-isik-perdesi' : 'D04-isik-perdesi-bantli'
