@@ -61,8 +61,8 @@ export const GEAR: Gear[] = [
     mistake: { title: 'Kulak koruyucu takmadın', why: 'Atölye gürültüsü uzun sürede işitme kaybına yol açar.', critical: false },
   },
   {
-    id: 'tulum', img: 'K06-tulum', name: 'Dar kollu iş kıyafeti', wear: true,
-    info: 'Kolları ve paçaları dar, sarkan yeri olmayan iş kıyafeti.',
+    id: 'tulum', img: 'K06-tulum', name: 'Dar kollu iş gömleği', wear: true,
+    info: 'Uzun ama dar kollu, manşetli, sarkan yeri olmayan iş gömleği. Üzerindeki reflektörlü şerit atölyede görünür olmayı sağlar.',
     mistake: { title: 'İş kıyafeti giymedin', why: 'Dar kollu iş kıyafeti, giysinin makineye ya da sacın arasına takılmasını önler.', critical: false },
   },
   {
