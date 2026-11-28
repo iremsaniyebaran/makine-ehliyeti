@@ -19,6 +19,7 @@ export default function Kontrol({ run, addMistake, update, next }: SceneProps) {
   const [playing, setPlaying] = useState<string | null>(null)
   const [note, setNote] = useState<string | null>(null)
   const [perdeAnswered, setPerdeAnswered] = useState(false)
+  const [backToKalip, setBackToKalip] = useState(false)
 
   const mark = (id: CheckId) => setSeen((s) => ({ ...s, [id]: true }))
   const close = () => {
@@ -43,7 +44,14 @@ export default function Kontrol({ run, addMistake, update, next }: SceneProps) {
     switch (c.id) {
       case 'salter':
         return locked ? (
-          <p className="ok-note"><Lock size={22} /> Şalter kapalı, kilitli ve etiketli. Artık kimse makineyi çalıştıramaz.</p>
+          <div className="col">
+            <p className="ok-note"><Lock size={22} /> Şalter kapalı, kilitli ve etiketli. Artık kimse makineyi çalıştıramaz.</p>
+            {backToKalip && !seen.kalip && (
+              <Btn onClick={() => { setBackToKalip(false); setNote(null); openCheck(CHECKS.find((k) => k.id === 'kalip')!) }}>
+                Kalıp kontrolüne dön <ArrowRight size={24} strokeWidth={2.6} />
+              </Btn>
+            )}
+          </div>
         ) : (
           <Btn onClick={() => play('V05-kilitle-etiketle', () => { sfx.stamp(); setLocked(true); mark('salter') })}>
             Kapat, kilitle ve etiketle
@@ -77,7 +85,7 @@ export default function Kontrol({ run, addMistake, update, next }: SceneProps) {
           <div className="col">
             <p>Bıçağın ve kalıbın sıkı bağlı olup olmadığını elle kontrol etmen gerekiyor. Ne yaparsın?</p>
             <Btn kind="choice" onClick={touch}>Elimi bıçakla kalıbın arasına sokup bağlantıları kontrol ederim</Btn>
-            <Btn kind="choice" onClick={() => { sfx.tick(); setNote('Önce ana şalteri kapat, kilitle ve etiketle; sonra bu noktaya geri dön.') }}>
+            <Btn kind="choice" onClick={() => { setBackToKalip(true); setNote(null); openCheck(CHECKS.find((k) => k.id === 'salter')!) }}>
               Önce makinenin enerjisini keserim, sonra kontrol ederim
             </Btn>
           </div>
