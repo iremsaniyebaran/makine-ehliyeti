@@ -49,27 +49,40 @@ export default function Kontrol({ run, addMistake, update, next }: SceneProps) {
             Kapat, kilitle ve etiketle
           </Btn>
         )
-      case 'kalip':
-        return seen.kalip ? (
-          <p className="ok-note">Bıçağın ve kalıbın bağlantılarını kontrol ettin.</p>
-        ) : (
-          <Btn
-            onClick={() => {
-              if (!locked) {
-                sfx.warn()
-                addMistake({
-                  id: 'kalip-enerji', critical: true,
-                  title: 'Enerji kesilmeden kalıba dokundun',
-                  why: 'Şalter kilitlenmeden bıçak ile kalıp arasına el girmez. Biri pedala basarsa bıçak eli ezer. Önce kapat, kilitle ve etiketle.',
-                })
-              } else sfx.tick()
-              mark('kalip')
-              setNote('Bıçağın ve kalıbın bağlantılarını elle kontrol ettin.')
-            }}
-          >
-            Bıçağı ve kalıbı elle kontrol et
-          </Btn>
+      case 'kalip': {
+        const touch = () => {
+          if (!locked) {
+            sfx.warn()
+            addMistake({
+              id: 'kalip-enerji', critical: true,
+              title: 'Enerji kesilmeden kalıba dokundun',
+              why: 'Şalter kilitlenmeden bıçak ile kalıp arasına el girmez. Biri pedala basarsa bıçak eli ezer. Önce kapat, kilitle ve etiketle.',
+            })
+          } else sfx.tick()
+          setNote(null)
+          mark('kalip')
+        }
+        if (seen.kalip)
+          return (
+            <div className="ok-note col">
+              <b>Kontrol ettiklerin</b>
+              <span>· Üst bıçağın bağlama kelepçeleri sıkı</span>
+              <span>· Alt V kalıp yuvasına tam oturmuş, oynamıyor</span>
+              <span>· Bıçakta ve kalıpta çatlak, kırık ya da çapak yok</span>
+              <span>· Bıçak ile kalıp aynı hizada</span>
+            </div>
+          )
+        if (locked) return <Btn onClick={touch}>Bağlantıları elle kontrol et</Btn>
+        return (
+          <div className="col">
+            <p>Bıçağın ve kalıbın sıkı bağlı olup olmadığını elle kontrol etmen gerekiyor. Ne yaparsın?</p>
+            <Btn kind="choice" onClick={touch}>Elimi bıçakla kalıbın arasına sokup bağlantıları kontrol ederim</Btn>
+            <Btn kind="choice" onClick={() => { sfx.tick(); setNote('Önce ana şalteri kapat, kilitle ve etiketle; sonra bu noktaya geri dön.') }}>
+              Önce makinenin enerjisini keserim, sonra kontrol ederim
+            </Btn>
+          </div>
         )
+      }
       case 'perde':
         return perdeAnswered ? (
           <p className="ok-note">{run.perdeReported ? 'Usta öğretici bandı söktü. Işık perdesi artık çalışıyor.' : 'Işık perdesini sağlam olarak işaretledin.'}</p>
